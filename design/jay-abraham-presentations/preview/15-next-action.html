@@ -135,6 +135,7 @@ body {
   background: var(--gold);
 }
 .bullets b { font-weight: bold; }
+.bullets--wide li { max-width: none; }
 .caps { text-transform: uppercase; letter-spacing: 0.02em; }
 
 /* --- footer rail (every content slide carries it) ------------------------ */
@@ -189,7 +190,7 @@ body {
     break-after: page;
     page-break-after: always;
     margin: 0 auto;
-    border: 1px solid var(--rule);
+    border: none;          /* no frame on paper — Brian, 2026-07-12 */
   }
   .slide--ink, .slide--gold { background: var(--paper); color: var(--ink); }
   .slide--ink .sub, .slide--gold .sub { color: var(--ink-soft); }
