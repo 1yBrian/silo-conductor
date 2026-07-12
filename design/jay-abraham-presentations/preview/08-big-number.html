@@ -1,0 +1,222 @@
+<!-- @dsCard group="Proof Slides" name="Big number" subtitle="The figure IS the argument — 90pt, labeled, sourced on-slide" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jay Abraham deck &mdash; Big number</title>
+<style>
+
+:root {
+  --paper: #FAF8F3;       /* warm paper — the default ground */
+  --white: #FFFFFF;
+  --ink: #1A1814;         /* near-black warm ink — Abraham band black */
+  --ink-soft: #3D3830;    /* secondary ink for support copy */
+  --muted: #6B6355;       /* footers + chrome only, never body */
+  --gold: #C8901C;        /* Abraham Group amber — bands, dividers, bullets */
+  --gold-deep: #8A6410;   /* text-safe gold — kickers, small accents */
+  --gold-soft: #F3E9CE;   /* gold tint — panels, table stripes */
+  --rule: #DCD3BE;        /* hairline rules on paper */
+  --stage: #211E18;       /* display-mode backdrop behind the slide */
+}
+
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--stage);
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2vmin;
+}
+.slide {
+  position: relative;
+  width: min(96vw, 1280px);
+  aspect-ratio: 16 / 9;
+  font-size: min(2.5vw, 32px);   /* 32px root at full width = 18pt print scale */
+  background: var(--paper);
+  color: var(--ink);
+  padding: 4.2% 5.5%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 14px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* --- persistent section band (the orbit anchor) ------------------------- */
+.slide--band { padding-top: 9.5%; }
+.band {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: var(--ink);
+  color: var(--white);
+  border-bottom: 0.22em solid var(--gold);
+  padding: 0.55em 5.5% 0.5em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+}
+.band .band-title {
+  font-size: 0.8em;                 /* ~22pt — matches Jay's band headers */
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+.band .band-tag {
+  font-size: 0.72em;                /* 13pt chrome floor — nothing smaller, ever */
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* --- type roles ---------------------------------------------------------- */
+.kicker {
+  font-size: 0.75em;                /* 24px / 13.5pt — floor-safe */
+  font-weight: bold;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 0.6em;
+}
+.headline {
+  font-size: 2.25em;                /* 72px / ~40pt — the conclusion, not the topic */
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  font-weight: bold;
+  margin: 0 0 0.35em;
+  max-width: 15em;
+}
+.slide--band .headline {
+  font-size: 2em;                   /* 64px / 36pt — leaves room for the band + bullets */
+  max-width: 17em;
+}
+.headline .gold { color: var(--gold-deep); }
+.display {
+  font-size: 3em;                   /* 96px / 54pt — divider scale */
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  font-weight: bold;
+}
+.titan {
+  font-size: 3.5em;                 /* 112px / ~63pt — title-slide scale */
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  font-weight: bold;
+}
+.sub {
+  font-size: 1.125em;               /* 36px / ~20pt */
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 26em;
+}
+.body-xl {
+  font-size: 1.5em;                 /* 48px / 27pt — single-statement scale */
+  line-height: 1.4;
+  max-width: 18em;
+}
+.bullets { list-style: none; margin-top: 0.2em; }
+.bullets li {
+  font-size: 1.375em;               /* 44px / ~24.75pt — bullet body */
+  line-height: 1.35;
+  margin: 0.34em 0;
+  padding-left: 1.05em;
+  position: relative;
+  max-width: 22em;
+}
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.46em;
+  width: 0.38em; height: 0.38em;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.bullets b { font-weight: bold; }
+.caps { text-transform: uppercase; letter-spacing: 0.02em; }
+
+/* --- footer rail (every content slide carries it) ------------------------ */
+.foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2em;
+  font-size: 0.72em;                /* 23px / 13pt — chrome floor */
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 0.55em;
+}
+.foot .src { font-style: italic; }
+.presenter-note {
+  font-size: 0.8em;
+  font-style: italic;
+  color: var(--muted);
+  border-top: 1px dashed var(--rule);
+  padding-top: 0.5em;
+  margin-top: 0.7em;
+  max-width: 30em;
+}
+
+/* --- dark + gold surfaces (earned darkness: title, divider, quote) ------- */
+.slide--ink { background: var(--ink); color: var(--paper); }
+.slide--ink .sub { color: var(--gold-soft); }
+.slide--ink .foot { color: var(--gold-soft); border-top-color: #3A362E; opacity: 0.85; }
+.slide--ink .kicker { color: var(--gold); }
+.slide--gold { background: var(--gold); color: var(--ink); }
+.slide--gold .kicker { color: var(--ink); opacity: 0.82; }
+.slide--gold .foot { color: var(--ink); border-top-color: rgba(26, 24, 20, 0.5); opacity: 0.9; }
+.gold-rule {
+  width: 3.4em; height: 0.22em;
+  background: var(--gold);
+  margin: 0.8em 0 1em;
+}
+.slide--gold .gold-rule { background: var(--ink); }
+
+/* --- print mode: every surface converts to light paper ------------------- */
+@page { size: letter landscape; margin: 0.45in; }
+@media print {
+  body { background: #fff; display: block; padding: 0; }
+  .slide {
+    width: 10in;
+    height: 5.625in;
+    aspect-ratio: auto;
+    font-size: 18pt;
+    box-shadow: none;
+    border-radius: 0;
+    break-after: page;
+    page-break-after: always;
+    margin: 0 auto;
+    border: 1px solid var(--rule);
+  }
+  .slide--ink, .slide--gold { background: var(--paper); color: var(--ink); }
+  .slide--ink .sub, .slide--gold .sub { color: var(--ink-soft); }
+  .slide--ink .foot, .slide--gold .foot { color: var(--muted); border-top-color: var(--rule); opacity: 1; }
+  .slide--ink .kicker, .slide--gold .kicker { color: var(--gold-deep); opacity: 1; }
+  .slide--gold .gold-rule, .gold-rule { background: var(--gold); }
+  .band { background: transparent; color: var(--ink); border-bottom: 3pt solid var(--gold); }
+  .band .band-tag { color: var(--gold-deep); }
+  .roof { background: transparent !important; color: var(--ink) !important; border: 2pt solid var(--ink); }
+  .presenter-note { display: none; }
+  .no-print { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+</style>
+</head>
+<body>
+  <section class="slide ">
+
+    <p class="kicker">The record</p>
+    <p style="font-size:5em; font-weight:bold; line-height:1; letter-spacing:-0.02em;
+    color:var(--gold-deep);">$75B</p>
+    <p class="body-xl" style="margin-top:0.25em;"><b>Documented revenue breakthroughs</b>
+    across 10,000+ companies in 1,000+ industries &mdash; over four decades.</p>
+<div class="foot"><span><span class="src">Source: abraham.com</span></span><span>The Abraham Group &middot; Slide 3 of 18</span></div>
+  </section>
+</body>
+</html>
