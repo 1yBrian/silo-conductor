@@ -167,6 +167,7 @@ body {
   background: var(--gold);
 }
 .bullets b { font-weight: bold; }
+.bullets--wide li { max-width: none; }
 .caps { text-transform: uppercase; letter-spacing: 0.02em; }
 
 /* --- footer rail (every content slide carries it) ------------------------ */
@@ -261,6 +262,22 @@ SLIDES = [
         name="Title (bookend)",
         subtitle="Opens and closes the deck — stakes stated, black + gold brand ground",
         slide_class="slide--ink",
+        body="""
+    <p class="kicker">The Abraham Group &middot; Private Briefing</p>
+    <h1 class="titan">Three Ways to Grow<br>Any Business</h1>
+    <div class="gold-rule"></div>
+    <p class="sub">Advanced lessons in exponential thinking &mdash; the strategic lens
+    behind $75B in revenue breakthroughs across 10,000+&nbsp;companies.</p>
+    <div class="foot"><span>Jay Abraham &mdash; The $75 Billion Advisor of Advisors</span>
+    <span>abraham.com</span></div>
+""",
+    ),
+    dict(
+        id="01b-title-light",
+        group="Core Slides",
+        name="Title (light / print-first)",
+        subtitle="The Three Ways title flipped to paper — same look, print-native, no dark ink field",
+        slide_class="",
         body="""
     <p class="kicker">The Abraham Group &middot; Private Briefing</p>
     <h1 class="titan">Three Ways to Grow<br>Any Business</h1>
@@ -715,6 +732,246 @@ FOUNDATIONS = [
 ]
 
 # ---------------------------------------------------------------------------
+# DEMO DECK — real content: "Becoming An Exponential Entrepreneur",
+# The Mind Layer (Chapters 1-3 + Back Matter), Brian's Edits June 2026.
+# Every figure, story beat, and quote is verbatim-faithful to the manuscript.
+# ---------------------------------------------------------------------------
+
+DEMO_SLIDES = [
+    dict(slide_class="slide--ink", body="""
+    <p class="kicker">Jay Abraham &middot; The Mind Layer &mdash; Chapters 1&ndash;3</p>
+    <h1 class="titan">Becoming An<br>Exponential Entrepreneur</h1>
+    <div class="gold-rule"></div>
+    <p class="sub">You will not end up with a better marketing plan.
+    You will end up a different caliber of&nbsp;entrepreneur.</p>
+    <div class="foot"><span>Jay Abraham &mdash; The $75 Billion Advisor of Advisors</span>
+    <span>abraham.com</span></div>
+"""),
+    dict(slide_class="", body="""
+    <p class="kicker">The premise</p>
+    <h1 class="display" style="max-width:13em; font-size:2.75em;">A tactic is the smallest,
+    most perishable, most easily <span style="color:var(--gold-deep);">copied</span> thing
+    in all of&nbsp;business.</h1>
+    <div class="gold-rule"></div>
+    <p class="sub">This book changes the way you see &mdash; because a way of seeing
+    cannot be&nbsp;copied.</p>
+""" + foot('<span class="src">Source: Becoming An Exponential Entrepreneur, Ch. 1</span>')),
+    dict(slide_class="slide--gold", body="""
+    <p class="kicker">Chapter One</p>
+    <h1 class="display">The Transformed You</h1>
+    <div class="gold-rule"></div>
+    <p class="sub" style="color:inherit; opacity:.85; font-weight:bold;">Before your business
+    can change, the mind that runs it has to change&nbsp;first.</p>
+    <div class="foot"><span>The Transformed You</span><span>The Abraham Group</span></div>
+"""),
+    dict(slide_class="slide--band", body="""
+    <div class="band"><span class="band-title">The Transformed You</span>
+    <span class="band-tag">Case in Point &middot; Icy Hot</span></div>
+    <p class="kicker">The same facts &mdash; two different businesses</p>
+    <p class="body-xl">One man looked at a fading $3-a-jar mail-order rub.
+    We looked at the same facts and saw a <b>half-billion-dollar enterprise</b>
+    hiding inside&nbsp;them.</p>
+""" + foot('<span class="src">Source: Becoming An Exponential Entrepreneur, Ch. 1</span>')),
+    dict(slide_class="", body="""
+    <p class="kicker">The move nobody had ever offered</p>
+    <p style="font-size:5em; font-weight:bold; line-height:1; letter-spacing:-0.02em;
+    color:var(--gold-deep);">115%</p>
+    <p class="body-xl" style="margin-top:0.25em;">of the <b>entire first sale</b>, paid to every
+    media outlet that ran the ad &mdash; because the money was never in the first sale.
+    It was in the years of repeat purchases that&nbsp;followed.</p>
+""" + foot('<span class="src">Source: Becoming An Exponential Entrepreneur, Ch. 1 &middot; Icy Hot</span>')),
+    dict(slide_class="slide--band", body="""
+    <div class="band"><span class="band-title">The Transformed You</span>
+    <span class="band-tag">Case in Point &middot; Icy Hot</span></div>
+    <h1 class="headline">Fifteen months later, everyone could see
+    the&nbsp;machine.</h1>
+    <ul class="bullets">
+      <li><b>500,000+ active buyers</b> &mdash; up from almost none.</li>
+      <li><b>$150 million</b> in exposure &mdash; no out-of-pocket cost.</li>
+      <li><b>1,000+ media outlets</b> running the ads.</li>
+      <li>Sold for <b>$60 million</b> &mdash; half a billion&nbsp;today.</li>
+    </ul>
+""" + foot('<span class="src">Source: Becoming An Exponential Entrepreneur, Ch. 1</span>')),
+    dict(slide_class="slide--ink", body="""
+    <div aria-hidden="true" style="position:absolute; top:-0.1em; left:3%; font-size:8em;
+    line-height:1; color:var(--gold); opacity:0.92; font-family:Georgia,serif;">&ldquo;</div>
+    <blockquote style="font-size:1.6em; line-height:1.4; font-style:italic;
+    margin:1.2em 0 0.3em 1.1em; max-width:16em; z-index:1;">The asset was always there.
+    The difference was the eye trained on&nbsp;it.</blockquote>
+    <p style="font-size:1em; color:var(--gold); font-weight:bold; margin:0.5em 0 0 1.8em;">&mdash; Jay Abraham</p>
+    <div class="foot" style="z-index:1;"><span class="src">Source: Becoming An Exponential
+    Entrepreneur, Ch. 1</span><span>The Abraham Group</span></div>
+"""),
+    dict(slide_class="slide--gold", body="""
+    <p class="kicker">Chapter Two</p>
+    <h1 class="display">The Incremental Zone</h1>
+    <div class="gold-rule"></div>
+    <p class="sub" style="color:inherit; opacity:.85; font-weight:bold;">Same product. Same price.
+    Same market. Opposite&nbsp;minds.</p>
+    <div class="foot"><span>The Incremental Zone</span><span>The Abraham Group</span></div>
+"""),
+    dict(slide_class="slide--band", body="""
+    <div class="band"><span class="band-title">The Incremental Zone</span>
+    <span class="band-tag">A Tale of Two Diamond Companies</span></div>
+    <h1 class="headline">The brilliant copywriter won every sale &mdash;
+    and shut&nbsp;down.</h1>
+    <ul class="bullets">
+      <li>His superb ad earned <b>$7,000 per insertion</b>.</li>
+      <li>His rival's inferior ad <b>lost $5,000</b> every run.</li>
+      <li>Behind it: <b>$250,000 in upgrades</b> per ad.</li>
+      <li>First-year net: <b>$25+&nbsp;million.</b></li>
+    </ul>
+""" + foot('<span class="src">Source: Becoming An Exponential Entrepreneur, Ch. 2</span>')),
+    dict(slide_class="slide--band", body="""
+    <div class="band"><span class="band-title">The Incremental Zone</span>
+    <span class="band-tag">The Distinction</span></div>
+    <p class="kicker">What that means</p>
+    <p class="body-xl"><b>Expansion</b> adds inputs and adds cost.
+    <b>Amplification</b> multiplies the output of the inputs you
+    already&nbsp;have.</p>
+    <p class="sub" style="margin-top:0.6em; font-style:italic;">The single most important
+    distinction in this&nbsp;book.</p>
+""" + foot('<span class="src">Source: Becoming An Exponential Entrepreneur, Ch. 2</span>')),
+    dict(slide_class="slide--band", body="""
+    <div class="band"><span class="band-title">The Incremental Zone</span>
+    <span class="band-tag">The Distinction</span></div>
+    <div style="display:flex; flex-direction:column; gap:0.55em; margin-top:0.2em;">
+      <div>
+        <p class="kicker" style="margin-bottom:0.15em;">The claim</p>
+        <p style="font-size:1.5em; font-weight:bold; line-height:1.25;">Amplification beats expansion.</p>
+      </div>
+      <div>
+        <p class="kicker" style="margin-bottom:0.15em;">The evidence</p>
+        <p style="font-size:1.125em; line-height:1.4; color:var(--ink-soft); max-width:26em;">The
+        diamond strategist added no budget and no product &mdash; he amplified the <b>$39 buyer
+        he had already paid to acquire</b>. Net: $25 million in year one.</p>
+      </div>
+      <div>
+        <p class="kicker" style="margin-bottom:0.15em;">The implication</p>
+        <p style="font-size:1.125em; line-height:1.4; max-width:26em;">Expansion should be the
+        <b>last lever</b> you reach for &mdash; not the first.</p>
+      </div>
+    </div>
+""" + foot('<span class="src">Source: Becoming An Exponential Entrepreneur, Ch. 2</span>')),
+    dict(slide_class="slide--gold", body="""
+    <p class="kicker">Chapter Three</p>
+    <h1 class="display">The Knowledge Asymmetry</h1>
+    <div class="gold-rule"></div>
+    <p class="sub" style="color:inherit; opacity:.85; font-weight:bold;">The deepest edge is not
+    knowing more. It is reading what everyone can see better than anyone
+    else&nbsp;does.</p>
+    <div class="foot"><span>The Knowledge Asymmetry</span><span>The Abraham Group</span></div>
+"""),
+    dict(slide_class="slide--band", body="""
+    <div class="band"><span class="band-title">The Knowledge Asymmetry</span>
+    <span class="band-tag">Case in Point &times; 5</span></div>
+    <h1 class="headline" style="font-size:1.75em;">Five industries. Five fixed assumptions.
+    Five&nbsp;fortunes.</h1>
+    <ul class="bullets bullets--wide" style="font-size:0.8em;">
+      <li><b>Enterprise</b> &mdash; the money was never only at the airport.</li>
+      <li><b>Cirque du Soleil</b> &mdash; the category boundary was never a law.</li>
+      <li><b>Costco</b> &mdash; the profit engine was membership, not markup.</li>
+      <li><b>Dyson</b> &mdash; the industry stopped seeing what buyers hated.</li>
+      <li><b>Herm&egrave;s</b> &mdash; scarcity created the desire others chased with volume.</li>
+    </ul>
+""" + foot('<span class="src">Source: Becoming An Exponential Entrepreneur, Ch. 3</span>')),
+    dict(slide_class="slide--band", body="""
+    <div class="band"><span class="band-title">The Knowledge Asymmetry</span>
+    <span class="band-tag">Working Session</span></div>
+    <p class="kicker">Show of hands</p>
+    <ul class="bullets">
+      <li>Who can name their <b>allowable acquisition cost?</b></li>
+      <li>Who knows what ten buyers are worth over a <b>year?</b></li>
+      <li>Who pays for leads as if <b>every source were equal?</b></li>
+    </ul>
+    <p class="presenter-note">Presenter note &mdash; pause. Jay comments, then:
+    &ldquo;Yell out more!&rdquo;</p>
+""" + foot('<span class="src">Concepts: allowable acquisition cost (Ch. 1) &middot; the correlation that prints money (Ch. 3)</span>')),
+    dict(slide_class="", body="""
+    <p class="kicker">The whole book, one machine</p>
+    <h1 class="headline" style="font-size:1.6em;">Sixteen chapters. Seven layers.
+    Built bottom to&nbsp;top.</h1>
+    <div style="display:flex; flex-direction:column-reverse; gap:0.14em; max-width:78%;
+    margin:0.3em auto 0; width:100%;">
+      <div class="roof" style="background:var(--ink); color:var(--paper); display:flex;
+      justify-content:space-between; padding:0.26em 1em; font-weight:bold; font-size:0.78em;">
+        <span>MIND &mdash; adopt the exponential mindset</span><span>Ch. 1&ndash;5</span></div>
+      <div style="background:var(--gold-soft); border:2px solid var(--gold); display:flex;
+      justify-content:space-between; padding:0.24em 1em; font-weight:bold; font-size:0.72em;">
+        <span>SEE &mdash; the business as multiplying variables</span><span>Ch. 6&ndash;9</span></div>
+      <div style="background:var(--gold-soft); border:2px solid var(--gold); display:flex;
+      justify-content:space-between; padding:0.24em 1em; font-weight:bold; font-size:0.72em;">
+        <span>HARVEST &mdash; take the free yield already present</span><span>Ch. 10</span></div>
+      <div style="background:var(--gold-soft); border:2px solid var(--gold); display:flex;
+      justify-content:space-between; padding:0.24em 1em; font-weight:bold; font-size:0.72em;">
+        <span>LEAD &mdash; preeminence: the only viable choice</span><span>Ch. 11&ndash;12</span></div>
+      <div style="background:var(--gold-soft); border:2px solid var(--gold); display:flex;
+      justify-content:space-between; padding:0.24em 1em; font-weight:bold; font-size:0.72em;">
+        <span>LEAP &mdash; breakthroughs that void old limits</span><span>Ch. 13</span></div>
+      <div style="background:var(--gold-soft); border:2px solid var(--gold); display:flex;
+      justify-content:space-between; padding:0.24em 1em; font-weight:bold; font-size:0.72em;">
+        <span>EXTEND &mdash; partner and acquire beyond your walls</span><span>Ch. 14&ndash;15</span></div>
+      <div style="background:var(--gold-soft); border:2px solid var(--gold); display:flex;
+      justify-content:space-between; padding:0.24em 1em; font-weight:bold; font-size:0.72em;">
+        <span>MULTIPLY &mdash; apply AI to the excellence you built</span><span>Ch. 16</span></div>
+    </div>
+    <p class="sub" style="text-align:center; margin:0.4em auto 0;">Mind governs all &mdash;
+    each layer is funded by the ones below&nbsp;it.</p>
+""" + foot('<span class="src">Source: Back Matter &mdash; Why It Comes Here (the seven layers)</span>')),
+    dict(slide_class="", body="""
+    <p class="kicker">Your move</p>
+    <h1 class="display" style="max-width:14em; font-size:2.5em;">Run the <span
+    style="color:var(--gold-deep);">Icy Hot arithmetic</span> on your own buyers.</h1>
+    <div class="gold-rule" style="margin:0.55em 0 0.7em;"></div>
+    <ul class="bullets">
+      <li>Pull ten first-time buyers &mdash; follow a year of purchases.</li>
+      <li>Name your <b>allowable acquisition cost</b>.</li>
+      <li>Bring the number to the next&nbsp;session.</li>
+    </ul>
+""" + foot("Next action")),
+    dict(slide_class="slide--ink", body="""
+    <p class="kicker">Thank you</p>
+    <h1 class="titan">Becoming An<br>Exponential Entrepreneur</h1>
+    <div class="gold-rule"></div>
+    <p class="sub">Chapters 1&ndash;3 install the mind. The other thirteen build
+    the&nbsp;machine.</p>
+    <div class="foot"><span>Jay Abraham &mdash; The Abraham Group</span>
+    <span>abraham.com</span></div>
+"""),
+]
+
+
+def render_demo():
+    sections = []
+    total = len(DEMO_SLIDES)
+    for n, s in enumerate(DEMO_SLIDES, start=1):
+        body = s["body"].replace("Slide N of NN", f"Slide {n} of {total}")
+        sections.append(f'  <section class="slide {s["slide_class"]}">\n{body}\n  </section>')
+    joined = "\n\n".join(sections)
+    return f"""<!-- @dsCard group="Demo Deck" name="Becoming An Exponential Entrepreneur (Ch. 1-3)" subtitle="Real manuscript content in the system - 17 slides, display + print" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Becoming An Exponential Entrepreneur &mdash; The Mind Layer</title>
+<style>
+{TOKENS_CSS}
+{SLIDE_CSS}
+/* JS-off fallback: all slides render as a vertical linear stack */
+body {{ display: block; }}
+.slide {{ margin: 2.5vmin auto; }}
+</style>
+</head>
+<body>
+{joined}
+{DECK_NAV}
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------------------
 # Renderers
 # ---------------------------------------------------------------------------
 
@@ -863,6 +1120,10 @@ def main():
     with open(deck_path, "w") as f:
         f.write(render_deck())
     written.append(deck_path)
+    demo_path = os.path.join(OUT, "demo-exponential-entrepreneur.html")
+    with open(demo_path, "w") as f:
+        f.write(render_demo())
+    written.append(demo_path)
     for p in written:
         print("wrote", os.path.relpath(p, OUT))
 
