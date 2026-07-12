@@ -1,0 +1,683 @@
+{
+ "_meta": {
+  "purpose": "One registry of every real business case used on Jay Abraham slides. The build engine enforces: a case_id may appear only ONCE per deck. Reorganize freely \u2014 the registry travels with the slide, not the deck order.",
+  "rules": [
+   "Every case is a REAL, documented business \u2014 named, numbered, sourced. No invented examples, ever.",
+   "status book-reserved = already used in Becoming An Exponential Entrepreneur or Jay's master decks \u2014 do not reuse on new strategy-proof slides; the book owns them.",
+   "status active = cleared for slide use. status candidate = found, needs Brian/team verification before a client-facing deck ships it.",
+   "strategies = book_order numbers from data/strategies-97.json (the verbatim canon).",
+   "used_in = deck filenames; the validator appends and audits this.",
+   "Confidence is honest: verified means the numbers trace to the cited source; plausible means check before Jay's stage.",
+   "Strategy numbers = book_order in strategies-97.json. (The 2026-06-09 canon audit cites table ids, a different column \u2014 always map via book_order here.)"
+  ],
+  "updated": "2026-07-12",
+  "banned": [
+   "IRI Gold \u2014 fabricated case caught by the 2026-06-09 canon audit; must never appear",
+   "Stew Leonard's \u2014 famous LTV case but founder's 1993 fraud conviction makes it unusable in a HNW room"
+  ]
+ },
+ "cases": [
+  {
+   "id": "icy-hot",
+   "business": "Icy Hot \u2014 mail-order topical rub, $3/jar (1970s)",
+   "strategies": [
+    14,
+    40,
+    25,
+    15
+   ],
+   "claim": "115% of the first sale paid to media; 500,000+ buyers in 15 months; sold for $60M",
+   "source": "Becoming An Exponential Entrepreneur, Ch. 1 (Jay first-person)",
+   "status": "book-reserved",
+   "confidence": "verified",
+   "used_in": [
+    "demo-exponential-entrepreneur.html",
+    "BEE Ch. 1"
+   ]
+  },
+  {
+   "id": "beverly-hills-diamond",
+   "business": "The two $39 cubic-zirconia companies (Beverly Hills Diamond vs the strategist)",
+   "strategies": [
+    26,
+    14,
+    28,
+    38
+   ],
+   "claim": "$7K/ad transactional vs $250K/ad in upgrades; $25M+ first-year net",
+   "source": "Becoming An Exponential Entrepreneur, Ch. 2 (Jay first-person)",
+   "status": "book-reserved",
+   "confidence": "verified",
+   "used_in": [
+    "demo-exponential-entrepreneur.html",
+    "BEE Ch. 2"
+   ]
+  },
+  {
+   "id": "enterprise-rent-a-car",
+   "business": "Enterprise Rent-A-Car \u2014 neighborhood/insurance-replacement market",
+   "strategies": [
+    39,
+    3
+   ],
+   "claim": "Built where the industry saw no market; became the largest US rental fleet",
+   "source": "BEE Ch. 3; documented company history",
+   "status": "book-reserved",
+   "confidence": "verified",
+   "used_in": [
+    "BEE Ch. 3",
+    "demo-exponential-entrepreneur.html"
+   ]
+  },
+  {
+   "id": "cirque-du-soleil",
+   "business": "Cirque du Soleil \u2014 adult premium circus-theater",
+   "strategies": [
+    39,
+    63
+   ],
+   "claim": "Cut animals and stars, priced like theater, created a new audience",
+   "source": "BEE Ch. 3; Blue Ocean Strategy (Kim & Mauborgne)",
+   "status": "book-reserved",
+   "confidence": "verified",
+   "used_in": [
+    "BEE Ch. 3",
+    "demo-exponential-entrepreneur.html"
+   ]
+  },
+  {
+   "id": "costco-membership",
+   "business": "Costco \u2014 membership-fee profit engine",
+   "strategies": [
+    39,
+    33,
+    50
+   ],
+   "claim": "Razor-thin product margins; real profit from membership renewals",
+   "source": "BEE Ch. 3; public financials",
+   "status": "book-reserved",
+   "confidence": "verified",
+   "used_in": [
+    "BEE Ch. 3",
+    "demo-exponential-entrepreneur.html"
+   ]
+  },
+  {
+   "id": "dyson-vacuum",
+   "business": "Dyson \u2014 premium vacuum on unmet frustrations",
+   "strategies": [
+    39,
+    31
+   ],
+   "claim": "Fixed lost suction/bags/ugliness; premium price on a boring category",
+   "source": "BEE Ch. 3; James Dyson, Against the Odds",
+   "status": "book-reserved",
+   "confidence": "verified",
+   "used_in": [
+    "BEE Ch. 3",
+    "demo-exponential-entrepreneur.html"
+   ]
+  },
+  {
+   "id": "hermes-scarcity",
+   "business": "Herm\u00e8s \u2014 scarcity as the growth playbook",
+   "strategies": [
+    39,
+    50,
+    63
+   ],
+   "claim": "Restraint over volume; revenue past \u20ac15B, +15% in a recent year",
+   "source": "BEE Ch. 3; public financials",
+   "status": "book-reserved",
+   "confidence": "verified",
+   "used_in": [
+    "BEE Ch. 3",
+    "demo-exponential-entrepreneur.html"
+   ]
+  },
+  {
+   "id": "kodak-failure",
+   "business": "Eastman Kodak \u2014 failure to move film \u2192 digital",
+   "strategies": [
+    39,
+    84
+   ],
+   "claim": "Invented the market it refused to enter; Ch. 11 in 2012",
+   "source": "BEE Ch. 1 failures list; public record",
+   "status": "book-reserved",
+   "confidence": "verified",
+   "used_in": [
+    "demo-exponential-entrepreneur.html",
+    "UNSTOP 2024",
+    "deck-starter.html"
+   ]
+  },
+  {
+   "id": "blockbuster-failure",
+   "business": "Blockbuster \u2014 dismissed the subscription model",
+   "strategies": [
+    39,
+    84
+   ],
+   "claim": "Ch. 11 in 2010 while its clients walked to the model it dismissed",
+   "source": "BEE failures list; public record",
+   "status": "book-reserved",
+   "confidence": "verified",
+   "used_in": [
+    "demo-exponential-entrepreneur.html",
+    "UNSTOP 2024",
+    "deck-starter.html"
+   ]
+  },
+  {
+   "id": "sewell-cadillac-332k",
+   "business": "Sewell Village Cadillac, Dallas \u2014 family dealership group (1980s-90s)",
+   "strategies": [
+    14,
+    40,
+    33
+   ],
+   "claim": "One loyal client = $332,000 lifetime (cars + parts + service); grew to $250M+ group on that math",
+   "source": "Carl Sewell & Paul B. Brown, Customers for Life (1990); Selling Power interview 2010",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "A Dallas car dealer priced one handshake at $332,000 \u2014 and built a dynasty on not losing it.",
+   "used_in": [
+    "demo-strategy-proofs.html"
+   ]
+  },
+  {
+   "id": "zanes-cycles-ltv",
+   "business": "Zane's Cycles, Branford CT \u2014 single-location bike shop, ~$10M revenue by 2006",
+   "strategies": [
+    14,
+    28
+   ],
+   "claim": "LTV $12,500/client; lifetime free service + parts under $1 free; 23%/yr growth for 25+ years",
+   "source": "ASU W.P. Carey News (2007); Chris Zane, Reinventing the Wheel (2011)",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "A bike shop that knows its client is worth $12,500 can afford to give away every part under a dollar \u2014 forever.",
+   "used_in": []
+  },
+  {
+   "id": "hampton-inn-guarantee",
+   "business": "Hampton Inn franchisees \u2014 100% satisfaction guarantee, launched 1989",
+   "strategies": [
+    28
+   ],
+   "claim": "$6M refunded over a decade vs $41M tracked repeat business \u2014 near 7:1; trial abuse 10 refunds/8,500 stays",
+   "source": "Hotel Online (Oct 1999); Hospitality Net 10-year release",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "Hampton gave away $6M in bad nights and got $41M back.",
+   "used_in": []
+  },
+  {
+   "id": "bugs-burger-guarantee",
+   "business": "'Bugs' Burger Bug Killers, Miami \u2014 family pest-control firm (1960s-80s)",
+   "strategies": [
+    28,
+    15
+   ],
+   "claim": "Sold elimination, not control: refund 12 months + pay a competitor if we fail; charged up to 10x market price",
+   "source": "Inc. (Jun 1984); Christopher Hart, HBR Jul-Aug 1988",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "A Miami exterminator charged 10x market price \u2014 the only one who guaranteed the outcome instead of the effort.",
+   "used_in": [
+    "demo-strategy-proofs.html"
+   ]
+  },
+  {
+   "id": "graniterock-short-pay",
+   "business": "Graniterock, Watsonville CA \u2014 610-employee construction materials",
+   "strategies": [
+    28,
+    29
+   ],
+   "claim": "'Short pay' on every invoice (deduct what you didn't like); ~6% price premium in a commodity; 1992 Baldrige Award",
+   "source": "Inc. (Oct 1999); NIST Baldrige 1992; Stanford GSB case SB132",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "A 610-person gravel company let clients pay only for what they liked \u2014 and earned a 6% premium selling rocks.",
+   "used_in": []
+  },
+  {
+   "id": "schlitz-reason-why",
+   "business": "Schlitz Brewing \u2014 Claude Hopkins campaign (1920s)",
+   "strategies": [
+    32
+   ],
+   "claim": "Explained the 'pure' everyone claimed (plate-glass rooms, 4,000-ft wells); ~5th to tie for 1st, by Hopkins' account",
+   "source": "Claude Hopkins, My Life in Advertising (1927); Scientific Advertising (1923)",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "Every brewer was pure; the one who explained WHY went from 5th to 1st.",
+   "used_in": []
+  },
+  {
+   "id": "langer-because",
+   "business": "Harvard copier field experiment, 1978 \u2014 the mechanism behind Reason-Why",
+   "strategies": [
+    32
+   ],
+   "claim": "Compliance 60% with no reason, 94% with a reason, 93% with a meaningless reason \u2014 'because' did the work",
+   "source": "Langer, Blank & Chanowitz, JPSP 36(6) 1978; Cialdini, Influence",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "Adding one word \u2014 'because' \u2014 moved compliance from 60% to 94%.",
+   "used_in": []
+  },
+  {
+   "id": "highrise-photo-test",
+   "business": "37signals/Basecamp \u2014 Highrise signup page tests, 2011 (~20-person firm)",
+   "strategies": [
+    57
+   ],
+   "claim": "+102.5% paid signups from a person-photo+testimonial page vs original; +47% vs long-form. Same product, same price",
+   "source": "Signal v. Noise, 'A/B testing part 3: Finale' (2011)",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "A 20-person software company doubled paid signups without touching the product \u2014 they only tested the page.",
+   "used_in": []
+  },
+  {
+   "id": "dropbox-referral",
+   "business": "Dropbox, 2008-10 \u2014 referral program era (~100K users at start)",
+   "strategies": [
+    25,
+    40,
+    6
+   ],
+   "claim": "CAC $233-388 for a $99 product; killed ads, two-sided storage referral: 100K to 4M users in 15 months; 35% of signups",
+   "source": "Drew Houston, Startup Lessons Learned (2010 slides)",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "When acquiring a $99 client costs $388, you don't need more ads \u2014 you need your clients selling for you.",
+   "used_in": []
+  },
+  {
+   "id": "airbnb-craigslist",
+   "business": "Airbnb, 2010-11 \u2014 Craigslist cross-post integration",
+   "strategies": [
+    6
+   ],
+   "claim": "Rode the audience that already existed; ~60,000 hosts / 70,000 booked nights in the period; no audited attribution",
+   "source": "Andrew Chen, 'Growth Hacker is the new VP Marketing' (2012)",
+   "status": "candidate",
+   "confidence": "plausible",
+   "headline": "Airbnb didn't build an audience \u2014 it borrowed one.",
+   "used_in": []
+  },
+  {
+   "id": "pepsi-soviet-barter",
+   "business": "PepsiCo-USSR barter (1972-1990)",
+   "strategies": [
+    44
+   ],
+   "claim": "$3B barter renewal (1990) \u2014 cola concentrate for Stolichnaya rights, 17 submarines + warships + tankers; no cash crossed",
+   "source": "UPI (Apr 10, 1990); NYT Apr 1990",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "Pepsi sold $3 billion of soda to a country with no money \u2014 by taking vodka and warships instead of cash.",
+   "used_in": [
+    "demo-strategy-proofs.html"
+   ]
+  },
+  {
+   "id": "buckets-bows-barter",
+   "business": "Buckets & Bows Maid Service, Lewisville TX \u2014 local cleaning company",
+   "strategies": [
+    44
+   ],
+   "claim": "~$20,000/yr bartered through ITEX from hours that would have expired worthless",
+   "source": "Dallas Morning News syndicate; Inc. (Nov 2009)",
+   "status": "candidate",
+   "confidence": "plausible",
+   "headline": "A Texas maid service turned empty hours into $20,000 a year \u2014 without a dollar changing hands.",
+   "used_in": []
+  },
+  {
+   "id": "sees-candies-price",
+   "business": "See's Candies \u2014 Berkshire purchase 1972 (~$30M sales then)",
+   "strategies": [
+    25,
+    29,
+    15
+   ],
+   "claim": "Bought $25M; $1.35B cumulative pre-tax earnings by 2007 with only $32M reinvested; price/lb ~12x while volume barely doubled",
+   "source": "Warren Buffett, Berkshire Chairman's Letter 2007",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "See's grew earnings 50x while barely selling more candy \u2014 the fortune was in the price, not the volume.",
+   "used_in": []
+  },
+  {
+   "id": "mailchimp-sunk-asset",
+   "business": "Rocket Science Group, Atlanta \u2014 small web agency that became Mailchimp",
+   "strategies": [
+    7,
+    34
+   ],
+   "claim": "Productized an internal email tool: bootstrapped to ~$700M revenue; sold to Intuit for $12B (2021)",
+   "source": "Intuit acquisition announcement (Sept 2021); TinySeed analysis",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "The $12 billion company was already sitting inside a small design agency \u2014 as a tool they'd built and forgotten to sell.",
+   "used_in": []
+  },
+  {
+   "id": "aadvantage-collateral",
+   "business": "American Airlines AAdvantage \u2014 2020 loan collateral valuation",
+   "strategies": [
+    7,
+    14,
+    34
+   ],
+   "claim": "Loyalty program appraised ~$19.5-31.5B as collateral while the whole airline's market cap was under half that",
+   "source": "AA 2020 Treasury loan/bond SEC filings; The Hustle (Oct 2020)",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "Wall Street valued the client list at more than all the planes, gates, and brand combined.",
+   "used_in": []
+  },
+  {
+   "id": "groove-onboarding",
+   "business": "Groove (GrooveHQ) \u2014 bootstrapped SaaS, ~$100K MRR era (2013-15)",
+   "strategies": [
+    35,
+    33
+   ],
+   "claim": "Cancellers' first session: 35s vs 3:18 for keepers; rescue emails 26% response; churn 4.5% to ~1.6%",
+   "source": "Groove blog (Alex Turnbull), red-flag-metrics posts",
+   "status": "candidate",
+   "confidence": "plausible",
+   "headline": "The clients who quit decided in the first 35 seconds \u2014 so Groove moved the retention battle to day one.",
+   "used_in": []
+  },
+  {
+   "id": "mbna-zero-defections",
+   "business": "MBNA America + cross-industry retention data (HBR 1990)",
+   "strategies": [
+    33,
+    14
+   ],
+   "claim": "Cutting defections 5% lifts profit 25-85% by industry; MBNA halved 10% defection rate, profit/client +125%, 16x profits in 8 yrs",
+   "source": "Reichheld & Sasser, 'Zero Defections', HBR Sept-Oct 1990",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "Keeping 5 more clients out of every 100 raises profit 25-85% \u2014 one company rode that math to 16x.",
+   "used_in": []
+  },
+  {
+   "id": "carwash-endowed-progress",
+   "business": "Southern California car wash \u2014 300-customer field experiment",
+   "strategies": [
+    25,
+    33
+   ],
+   "claim": "Same 8-wash card; 2 pre-stamped boxes: completion 34% vs 19% \u2014 a 79% relative lift in frequency",
+   "source": "Nunes & Dreze, 'The Endowed Progress Effect', JCR 2006",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "Stamping two free boxes on the same punch card made 79% more clients come back \u2014 frequency is designed, not wished for.",
+   "used_in": []
+  },
+  {
+   "id": "drybar-one-service",
+   "business": "Drybar \u2014 Alli Webb, 2008 side-hustle to blowout-only chain",
+   "strategies": [
+    15,
+    63,
+    72
+   ],
+   "claim": "'No cuts. No color. Just blowouts.' $1.5M (2010) to ~$100M; products business alone sold for $255M cash",
+   "source": "Forbes (Mar 2016, Oct 2016); Helen of Troy acquisition (2019-20)",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "Doing one thing \u2014 and publicly refusing everything else \u2014 built a $255 million brand out of a $40 service.",
+   "used_in": []
+  },
+  {
+   "id": "river-pools-answers",
+   "business": "River Pools & Spas, Warsaw VA \u2014 ~20-person pool installer (2008-13)",
+   "strategies": [
+    4,
+    62,
+    58,
+    60
+   ],
+   "claim": "Answered the priced question everyone hid; 30+ pages read = 80% close rate; one honest article = $2M+ attributed sales",
+   "source": "PRNEWS; Copyblogger case study; NYT 2013; Marcus Sheridan, They Ask You Answer",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "The pool builder who told buyers the price everyone else hid became the most trusted \u2014 and highest-selling \u2014 installer in America.",
+   "used_in": [
+    "demo-strategy-proofs.html"
+   ]
+  },
+  {
+   "id": "nicks-pizza-honesty",
+   "business": "Nick's Pizza & Pub, Crystal Lake IL \u2014 two family restaurants, ~$6M revenue (2011)",
+   "strategies": [
+    4,
+    58,
+    60
+   ],
+   "claim": "Bankruptcy weeks away; one unvarnished-truth email to 16,000 customers: sales doubled the next week, banks restructured",
+   "source": "Shaw Local (Oct 2012); Nick Sarillo, A Slice of the Pie",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "One brutally honest email to 16,000 people doubled sales in a week and saved the company.",
+   "used_in": []
+  },
+  {
+   "id": "daves-killer-bread",
+   "business": "Dave's Killer Bread \u2014 Oregon family bakery relaunched 2005",
+   "strategies": [
+    60,
+    70
+   ],
+   "claim": "True redemption story on every bag: 32% revenue CAGR pre-sale; sold to Flowers Foods for $275M cash (2015, SEC-filed)",
+   "source": "Flowers Foods 8-K, SEC (2015); New Hope Network",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "A dying family bakery put a true redemption story on the bag and sold for $275 million ten years later.",
+   "used_in": []
+  },
+  {
+   "id": "significant-objects",
+   "business": "Significant Objects \u2014 2009 eBay narrative experiment (published book)",
+   "strategies": [
+    70
+   ],
+   "claim": "$128.74 of thrift objects + professional stories sold for $3,612.51 \u2014 ~28x from narrative alone",
+   "source": "significantobjects.com; Glenn & Walker, Significant Objects (2012)",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "The same object with a story attached sells for 27x more \u2014 measured, published, repeatable.",
+   "used_in": []
+  },
+  {
+   "id": "buffer-open-salaries",
+   "business": "Buffer \u2014 small SaaS (2013), open-salary policy",
+   "strategies": [
+    72,
+    64
+   ],
+   "claim": "Published every salary + formula: applications 1,263 to 2,866/month in 30 days",
+   "source": "Quartz (2014); Buffer decade retrospective",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "Standing for something in public doubled the talent knocking on the door in 30 days.",
+   "used_in": []
+  },
+  {
+   "id": "savannah-bananas",
+   "business": "Savannah Bananas \u2014 failing summer-league team bought 2016",
+   "strategies": [
+    72,
+    50,
+    47
+   ],
+   "claim": "Fans-first, no fees; sold out every home game since 2016; killed their own winning league model for Banana Ball; waitlist 500K+",
+   "source": "ESPN (2022); Jesse Cole, Fans First (2022)",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "A team that stood for its fans \u2014 then cannibalized its own success \u2014 built a waitlist bigger than most MLB fanbases.",
+   "used_in": []
+  },
+  {
+   "id": "wd40-trade-secret",
+   "business": "WD-40 Company \u2014 one product since 1953, never patented",
+   "strategies": [
+    50
+   ],
+   "claim": "Trade secret + brand instead of a patent that would expire: ~70 years, zero successful copies, ~$600M revenue",
+   "source": "WD-40 Company facts; Klemchuk LLP IP analysis",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "The strongest moat was refusing the patent \u2014 a secret plus a brand beats a filing that expires.",
+   "used_in": []
+  },
+  {
+   "id": "zingermans-parthenon",
+   "business": "Zingerman's, Ann Arbor \u2014 deli (1982) to Community of Businesses",
+   "strategies": [
+    5
+   ],
+   "claim": "Refused to franchise; built 11 pillars in one town (bakehouse, creamery, ZingTrain...): $80M+ combined revenue",
+   "source": "zingermanscommunity.com; Forbes/Bo Burlingham (2016)",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "One deli that refused to franchise built eleven revenue pillars in one town \u2014 and out-earned the chain it never became.",
+   "used_in": [
+    "demo-strategy-proofs.html"
+   ]
+  },
+  {
+   "id": "jims-group-licensing",
+   "business": "Jim's Group, Melbourne \u2014 $24 mowing startup (1982), franchised 1989",
+   "strategies": [
+    5,
+    74
+   ],
+   "claim": "Licensed the system across ~50 service divisions: 5,000+ franchisees, ~A$1B annual system turnover",
+   "source": "Forbes Australia; company history",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "A $24 lawn-mowing business licensed its system instead of scaling itself \u2014 and became a billion-dollar, 50-pillar empire.",
+   "used_in": []
+  },
+  {
+   "id": "freshbooks-billspring",
+   "business": "FreshBooks, Toronto \u2014 ~300-person SaaS (2015-16)",
+   "strategies": [
+    47
+   ],
+   "claim": "Secretly built competitor BillSpring (~$7M) to rebuild the product; folded it back in; $43M raise within months",
+   "source": "Forbes/Burlingham 'Starting Over' (2017); Inc.; TechCrunch",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "The safest way to be disrupted is by a competitor you secretly own.",
+   "used_in": []
+  },
+  {
+   "id": "waste-management-rollup",
+   "business": "Waste Management \u2014 Huizenga's one truck (1968) to Fortune 500",
+   "strategies": [
+    77
+   ],
+   "claim": "Bought 133 small haulers by the 1972 IPO (90 in nine months), paying in stock, keeping routes running next morning",
+   "source": "Waste360 Huizenga obituary; Quartr company history",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "He didn't win customers one at a time \u2014 he bought 133 competitors' client lists in four years and owned the industry.",
+   "used_in": []
+  },
+  {
+   "id": "recurring-account-markets",
+   "business": "Alarm-monitoring + pool-service account markets (ongoing)",
+   "strategies": [
+    77,
+    50
+   ],
+   "claim": "Clients openly trade as assets: alarm accounts ~34-35x recurring monthly revenue; pool routes 10-12x monthly billing",
+   "source": "SDM Magazine (Barnes Associates); broker-published multiples",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "Entire industries put a sticker price on a client \u2014 proof you can buy growth instead of renting it from ad platforms.",
+   "used_in": []
+  },
+  {
+   "id": "museum-hack-opr",
+   "business": "Museum Hack \u2014 tours inside the Met/Smithsonian, 2013-19, ~50 staff",
+   "strategies": [
+    27
+   ],
+   "claim": "$2.8M revenue (2019), Inc. 5000 \u2014 venues were billion-dollar museums other people built; entered on admission tickets",
+   "source": "They Got Acquired; Nick Gray's own account",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "A $2.8M business built inside museums it didn't own \u2014 venue, art, and foot traffic were all other people's resources.",
+   "used_in": []
+  },
+  {
+   "id": "dollar-shave-dorco",
+   "business": "Dollar Shave Club \u2014 launched 2012 on sourced Dorco blades",
+   "strategies": [
+    74,
+    27,
+    70
+   ],
+   "claim": "$4,500 video, 12,000 orders in 48 hours; sold to Unilever ~$1B (2016) \u2014 never made a razor",
+   "source": "Inc. (2017); Money.com on Dorco sourcing",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "The billion-dollar razor company never made a razor \u2014 it licensed in someone else's product and owned the story.",
+   "used_in": []
+  },
+  {
+   "id": "george-foreman-grill",
+   "business": "Salton Inc. + George Foreman name license (1994-99)",
+   "strategies": [
+    74
+   ],
+   "claim": "Royalty-for-name: sales $5M (1996) to $200M (1998); name rights bought out for $137.5M (SEC-documented)",
+   "source": "CNBC (2010); Salton SEC filings FY2001-02",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "A royalty-for-name license turned a $5M gadget into a $200M line \u2014 and paid the name more than his entire fighting career.",
+   "used_in": []
+  },
+  {
+   "id": "stanley-quencher-window",
+   "business": "Stanley PMI \u2014 Quencher cup nearly discontinued 2019",
+   "strategies": [
+    75,
+    27
+   ],
+   "claim": "Let three bloggers wholesale 5,000 units to their own audience; rebuilt strategy around the window: $73M to ~$750M in 4 years",
+   "source": "CNBC (Dec 2023)",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "A dying product plus someone else's audience, seized in the window it appeared, took revenue from $73M to $750M in four years.",
+   "used_in": []
+  },
+  {
+   "id": "peer-group-roi",
+   "business": "Vistage/D&B + Goldman 10,000 Small Businesses cohort data",
+   "strategies": [
+    93,
+    76
+   ],
+   "claim": "Vistage members grew 2.2x faster than average US SMBs over 5 years (D&B analysis, selection-bias caveat); 10KSB grads ~67% grow revenue in 6 months vs ~53% baseline",
+   "source": "Vistage/D&B study (2017); Babson 10KSB progress reports",
+   "status": "active",
+   "confidence": "verified",
+   "headline": "Owners in a structured peer room grow 2.2x faster than owners who go it alone \u2014 measured across thousands of companies.",
+   "used_in": []
+  }
+ ]
+}

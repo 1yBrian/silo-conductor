@@ -1,0 +1,493 @@
+{
+ "_meta": {
+  "source": "Supabase exponential_categories (canonical), snapshot 2026-07-12",
+  "rule": "Strategy names are Jay's verbatim canon \u2014 never rename, only re-frame. Verify any new capitalized strategy name against this list before it ships on a slide."
+ },
+ "strategies": [
+  {
+   "no": 1,
+   "name": "Exponential Entrepreneurship",
+   "section": "Foreword"
+  },
+  {
+   "no": 2,
+   "name": "Tunnel vs. Funnel: Vision",
+   "section": "Foreword"
+  },
+  {
+   "no": 3,
+   "name": "Flipping Your Business World View",
+   "section": "Foreword"
+  },
+  {
+   "no": 4,
+   "name": "Preeminence",
+   "section": "Foreword"
+  },
+  {
+   "no": 5,
+   "name": "Power Parthenon Strategy",
+   "section": "Foreword"
+  },
+  {
+   "no": 6,
+   "name": "Power Partnering: Joint Venture: Strategic Alliance: Endorsements",
+   "section": "Foreword"
+  },
+  {
+   "no": 7,
+   "name": "Sunk Cost Marketing",
+   "section": "Foreword"
+  },
+  {
+   "no": 8,
+   "name": "Force Multiplier Effect",
+   "section": "Foreword"
+  },
+  {
+   "no": 9,
+   "name": "9 Forms of Thinking",
+   "section": "Foreword"
+  },
+  {
+   "no": 10,
+   "name": "Modeling for Millions Borrowing From Billions",
+   "section": "Foreword"
+  },
+  {
+   "no": 11,
+   "name": "Types of Thinkers",
+   "section": "Foreword"
+  },
+  {
+   "no": 12,
+   "name": "Going Beyond Exponential with Your Business",
+   "section": "Foreword"
+  },
+  {
+   "no": 13,
+   "name": "Uncovering What You Dont Know",
+   "section": "Chapter 1"
+  },
+  {
+   "no": 14,
+   "name": "Your Life-Time Value",
+   "section": "Chapter 1"
+  },
+  {
+   "no": 15,
+   "name": "Maximize Then Multiply",
+   "section": "Chapter 1"
+  },
+  {
+   "no": 16,
+   "name": "The Sticking Points: Solution",
+   "section": "Chapter 1"
+  },
+  {
+   "no": 17,
+   "name": "Proprietor vs. Entrepreneur",
+   "section": "Chapter 1"
+  },
+  {
+   "no": 18,
+   "name": "Avatar of Exponential Business",
+   "section": "Chapter 1"
+  },
+  {
+   "no": 19,
+   "name": "Power Pivots",
+   "section": "Chapter 1"
+  },
+  {
+   "no": 20,
+   "name": "Pattern Recognition",
+   "section": "Chapter 1"
+  },
+  {
+   "no": 21,
+   "name": "Perspectives: Hindsight Insight Foresight",
+   "section": "Chapter 1"
+  },
+  {
+   "no": 22,
+   "name": "Start with the End in Mind",
+   "section": "Chapter 1"
+  },
+  {
+   "no": 23,
+   "name": "ROI of Big Ideas",
+   "section": "Chapter 1"
+  },
+  {
+   "no": 24,
+   "name": "The Action Bias",
+   "section": "Chapter 1"
+  },
+  {
+   "no": 25,
+   "name": "Only 3 Ways To Grow Your Business",
+   "section": "Chapter 2"
+  },
+  {
+   "no": 26,
+   "name": "Advanced 3 Ways To Grow Your Business",
+   "section": "Chapter 2"
+  },
+  {
+   "no": 27,
+   "name": "Ultimate Leverage and OPR",
+   "section": "Chapter 2"
+  },
+  {
+   "no": 28,
+   "name": "De-Risking Risk Factors",
+   "section": "Chapter 2"
+  },
+  {
+   "no": 29,
+   "name": "Yield Gaps",
+   "section": "Chapter 2"
+  },
+  {
+   "no": 30,
+   "name": "Performance Gaps",
+   "section": "Chapter 2"
+  },
+  {
+   "no": 31,
+   "name": "Friction Factors",
+   "section": "Chapter 2"
+  },
+  {
+   "no": 32,
+   "name": "The Reason Why: Your Wonder Marketing Drug",
+   "section": "Chapter 2"
+  },
+  {
+   "no": 33,
+   "name": "Loyalty Royalty",
+   "section": "Chapter 2"
+  },
+  {
+   "no": 34,
+   "name": "Low Hanging Fruit",
+   "section": "Chapter 2"
+  },
+  {
+   "no": 35,
+   "name": "Onboarding as a Strategy",
+   "section": "Chapter 2"
+  },
+  {
+   "no": 36,
+   "name": "Leverage Your Human Hedge Fund Investment",
+   "section": "Chapter 2"
+  },
+  {
+   "no": 37,
+   "name": "Spending vs. Investing",
+   "section": "Chapter 2"
+  },
+  {
+   "no": 38,
+   "name": "Types of Growth",
+   "section": "Chapter 2"
+  },
+  {
+   "no": 39,
+   "name": "Knowledge Trapping Asymmetry",
+   "section": "Chapter 3"
+  },
+  {
+   "no": 40,
+   "name": "The Golden Numbers",
+   "section": "Chapter 3"
+  },
+  {
+   "no": 41,
+   "name": "Performance Opportunity Assumptive and Yield Gaps",
+   "section": "Chapter 3"
+  },
+  {
+   "no": 42,
+   "name": "Profit Prism",
+   "section": "Chapter 3"
+  },
+  {
+   "no": 43,
+   "name": "Profit Pinata",
+   "section": "Chapter 3"
+  },
+  {
+   "no": 44,
+   "name": "Barter: Becoming a Barter Baron",
+   "section": "Chapter 3"
+  },
+  {
+   "no": 45,
+   "name": "CIA: Continuous Intelligence Accumulated",
+   "section": "Chapter 3"
+  },
+  {
+   "no": 46,
+   "name": "Decision Scientist",
+   "section": "Chapter 3"
+  },
+  {
+   "no": 47,
+   "name": "Compete with Yourself",
+   "section": "Chapter 3"
+  },
+  {
+   "no": 48,
+   "name": "Multiplier vs Diminisher",
+   "section": "Chapter 4"
+  },
+  {
+   "no": 49,
+   "name": "10X Moonshot Alternative",
+   "section": "Chapter 4"
+  },
+  {
+   "no": 50,
+   "name": "Moat Strategies",
+   "section": "Chapter 5"
+  },
+  {
+   "no": 51,
+   "name": "9 Drivers of Exponential Profit",
+   "section": "Chapter 5"
+  },
+  {
+   "no": 52,
+   "name": "The Law of Infinite Returns",
+   "section": "Chapter 6"
+  },
+  {
+   "no": 53,
+   "name": "5 Ways To Create Business Wealth",
+   "section": "Chapter 6"
+  },
+  {
+   "no": 54,
+   "name": "12 Pillars of Strategic Business Growth",
+   "section": "Chapter 6"
+  },
+  {
+   "no": 55,
+   "name": "Partner or Perish",
+   "section": "Chapter 7"
+  },
+  {
+   "no": 56,
+   "name": "61 Points of Leverage Marketing",
+   "section": "Chapter 8"
+  },
+  {
+   "no": 57,
+   "name": "Testing",
+   "section": "Chapter 9"
+  },
+  {
+   "no": 58,
+   "name": "Trust",
+   "section": "Chapter 9"
+  },
+  {
+   "no": 59,
+   "name": "Critical Consequential Thinking and Socratic Interviewing",
+   "section": "Chapter 9"
+  },
+  {
+   "no": 60,
+   "name": "Radical Rebound",
+   "section": "Chapter 10"
+  },
+  {
+   "no": 61,
+   "name": "Mind-Stein: How to Think Like Albert Einstein",
+   "section": "Chapter 10"
+  },
+  {
+   "no": 62,
+   "name": "Consultative and Advisory Selling",
+   "section": "Chapter 11"
+  },
+  {
+   "no": 63,
+   "name": "How You Are Seen",
+   "section": "Chapter 11"
+  },
+  {
+   "no": 64,
+   "name": "How You Are Heard",
+   "section": "Chapter 11"
+  },
+  {
+   "no": 65,
+   "name": "Relevancy Rules and Rectifiers",
+   "section": "Chapter 11"
+  },
+  {
+   "no": 66,
+   "name": "Relational Capital",
+   "section": "Chapter 11"
+  },
+  {
+   "no": 67,
+   "name": "Understanding Meaning to the Other Side",
+   "section": "Chapter 11"
+  },
+  {
+   "no": 68,
+   "name": "Strategic Soft Skills",
+   "section": "Chapter 11"
+  },
+  {
+   "no": 69,
+   "name": "Activating Absolute Advantage",
+   "section": "Chapter 11"
+  },
+  {
+   "no": 70,
+   "name": "Story Telling",
+   "section": "Chapter 12"
+  },
+  {
+   "no": 71,
+   "name": "Greatness: 4 Rules and 8 Categories",
+   "section": "Chapter 12"
+  },
+  {
+   "no": 72,
+   "name": "What Do You Stand For",
+   "section": "Chapter 12"
+  },
+  {
+   "no": 73,
+   "name": "Social Media",
+   "section": "Chapter 12"
+  },
+  {
+   "no": 74,
+   "name": "2 Way Licensing",
+   "section": "Chapter 13"
+  },
+  {
+   "no": 75,
+   "name": "Windows of Short Term Opportunities",
+   "section": "Chapter 13"
+  },
+  {
+   "no": 76,
+   "name": "Creative Collaboration",
+   "section": "Chapter 14"
+  },
+  {
+   "no": 77,
+   "name": "Tom ONeil Theory: The Equity Playbook",
+   "section": "Chapter 15"
+  },
+  {
+   "no": 78,
+   "name": "Access Denied",
+   "section": "Chapter 15"
+  },
+  {
+   "no": 79,
+   "name": "Private Equity vs. VC",
+   "section": "Chapter 15"
+  },
+  {
+   "no": 80,
+   "name": "What Kind of Investor Are You",
+   "section": "Chapter 15"
+  },
+  {
+   "no": 81,
+   "name": "Unlimited Checkbook",
+   "section": "Chapter 15"
+  },
+  {
+   "no": 82,
+   "name": "Aikido School of Marketing",
+   "section": "Chapter 16"
+  },
+  {
+   "no": 83,
+   "name": "PEQ: Optimizing Your Performance Enhancement Quotient",
+   "section": "Chapter 16"
+  },
+  {
+   "no": 84,
+   "name": "Victor or Victim: What Will You Choose",
+   "section": "Back Matter"
+  },
+  {
+   "no": 85,
+   "name": "20 Marketing Mistakes and Multipliers",
+   "section": "Appendix \u2014 Not in the Book"
+  },
+  {
+   "no": 86,
+   "name": "7 Concepts They Dont Teach at Business School",
+   "section": "Appendix \u2014 Not in the Book"
+  },
+  {
+   "no": 87,
+   "name": "Social Intelligence",
+   "section": "Appendix \u2014 Not in the Book"
+  },
+  {
+   "no": 88,
+   "name": "Ideator",
+   "section": "Appendix \u2014 Not in the Book"
+  },
+  {
+   "no": 89,
+   "name": "Amazoncom: Mind of the Market",
+   "section": "Appendix \u2014 Not in the Book"
+  },
+  {
+   "no": 90,
+   "name": "Attention Deficit Syndrome",
+   "section": "Appendix \u2014 Not in the Book"
+  },
+  {
+   "no": 91,
+   "name": "Six Sigma",
+   "section": "Appendix \u2014 Not in the Book"
+  },
+  {
+   "no": 92,
+   "name": "3 P: Passion Purpose Possibility",
+   "section": "Appendix \u2014 Not in the Book"
+  },
+  {
+   "no": 93,
+   "name": "Masterminding",
+   "section": "Appendix \u2014 Not in the Book"
+  },
+  {
+   "no": 94,
+   "name": "Crushing the Glass Ceiling",
+   "section": "Appendix \u2014 Not in the Book"
+  },
+  {
+   "no": 95,
+   "name": "The RCP System: Relevance Competency and Passion",
+   "section": "Appendix \u2014 Not in the Book"
+  },
+  {
+   "no": 96,
+   "name": "Brunch Stories: Mindshift Bedtime Stories for Business Owners",
+   "section": "Appendix \u2014 Not in the Book"
+  },
+  {
+   "no": 97,
+   "name": "What Happened: The Power of Reflection and Review",
+   "section": "Closing"
+  }
+ ]
+}

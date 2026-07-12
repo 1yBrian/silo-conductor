@@ -22,11 +22,80 @@ tightened to Brian's ask — readable by an 86-year-old from 8 feet away):
   - print mode converts every dark surface to light paper (Brian, 2026-07-01)
 """
 
+import json
 import os
 import re
+import sys
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 PREVIEW = os.path.join(OUT, "preview")
+DATA = os.path.join(OUT, "data")
+
+
+# ---------------------------------------------------------------------------
+# CANON + CASE REGISTRY — the no-duplicates law.
+# Every real business case lives once in data/case-registry.json; every slide
+# that uses one declares it in its "cases" list. A deck build FAILS if the
+# same case appears twice in one deck. Strategy numbers resolve against the
+# verbatim 97 canon in data/strategies-97.json — never rename, only re-frame.
+# ---------------------------------------------------------------------------
+
+def load_canon():
+    strategies = {s["no"]: s for s in json.load(
+        open(os.path.join(DATA, "strategies-97.json")))["strategies"]}
+    registry = {c["id"]: c for c in json.load(
+        open(os.path.join(DATA, "case-registry.json")))["cases"]}
+    return strategies, registry
+
+
+def validate_deck(deck_name, slides, strategies, registry):
+    """Fail the build on duplicate cases, unknown cases, or off-canon strategy numbers."""
+    seen = {}
+    for i, s in enumerate(slides, start=1):
+        for cid in s.get("cases", []):
+            if cid not in registry:
+                raise SystemExit(
+                    f"BUILD FAIL [{deck_name}] slide {i}: case '{cid}' not in case-registry.json — "
+                    f"register it (real, numbered, sourced) before it goes on a slide.")
+            if cid in seen and seen[cid] != i - 1:
+                raise SystemExit(
+                    f"BUILD FAIL [{deck_name}] slide {i}: case '{cid}' already appeared on slide "
+                    f"{seen[cid]} — a case may run as ONE consecutive story block, never "
+                    f"reappear later in the deck. Pick a different case from the registry.")
+            seen[cid] = i
+        for no in s.get("strategies", []):
+            if no not in strategies:
+                raise SystemExit(
+                    f"BUILD FAIL [{deck_name}] slide {i}: strategy #{no} is not in the 97 canon "
+                    f"(data/strategies-97.json). Verify the name against exponential_categories.")
+    return seen
+
+
+def coverage_report(strategies, registry):
+    covered = {}
+    for c in registry.values():
+        for no in c.get("strategies", []):
+            covered.setdefault(no, []).append((c["id"], c["status"]))
+    lines = ["CASE COVERAGE — the 97 strategies", ""]
+    have_active = have_reserved_only = missing = 0
+    for no in sorted(strategies):
+        s = strategies[no]
+        cases = covered.get(no, [])
+        active = [cid for cid, st in cases if st == "active"]
+        if active:
+            have_active += 1
+            lines.append(f"  #{no:>2} {s['name']}: {', '.join(active)}")
+        elif cases:
+            have_reserved_only += 1
+            lines.append(f"  #{no:>2} {s['name']}: (book-reserved/candidate only: "
+                         f"{', '.join(cid for cid, _ in cases)})")
+        else:
+            missing += 1
+            lines.append(f"  #{no:>2} {s['name']}: — NO CASE YET")
+    lines.append("")
+    lines.append(f"  active-covered: {have_active} · reserved/candidate-only: "
+                 f"{have_reserved_only} · uncovered: {missing} of {len(strategies)}")
+    return "\n".join(lines)
 
 # ---------------------------------------------------------------------------
 # TOKENS — the three families: paper, ink, gold. Georgia everywhere.
@@ -457,6 +526,8 @@ SLIDES = [
         name="Case study (labeled list)",
         subtitle="Name — label: consequence. Two cases per slide maximum, never seven in a row",
         slide_class="slide--band",
+        cases=["kodak-failure", "blockbuster-failure"],
+        strategies=[39, 84],
         body="""
     <div class="band"><span class="band-title">The Cost of Standing Still</span>
     <span class="band-tag">Evidence</span></div>
@@ -764,7 +835,7 @@ DEMO_SLIDES = [
     can change, the mind that runs it has to change&nbsp;first.</p>
     <div class="foot"><span>The Transformed You</span><span>The Abraham Group</span></div>
 """),
-    dict(slide_class="slide--band", body="""
+    dict(slide_class="slide--band", cases=["icy-hot"], strategies=[14, 40], body="""
     <div class="band"><span class="band-title">The Transformed You</span>
     <span class="band-tag">Case in Point &middot; Icy Hot</span></div>
     <p class="kicker">The same facts &mdash; two different businesses</p>
@@ -772,7 +843,7 @@ DEMO_SLIDES = [
     We looked at the same facts and saw a <b>half-billion-dollar enterprise</b>
     hiding inside&nbsp;them.</p>
 """ + foot('<span class="src">Source: Becoming An Exponential Entrepreneur, Ch. 1</span>')),
-    dict(slide_class="", body="""
+    dict(slide_class="", cases=["icy-hot"], strategies=[14], body="""
     <p class="kicker">The move nobody had ever offered</p>
     <p style="font-size:5em; font-weight:bold; line-height:1; letter-spacing:-0.02em;
     color:var(--gold-deep);">115%</p>
@@ -780,7 +851,7 @@ DEMO_SLIDES = [
     media outlet that ran the ad &mdash; because the money was never in the first sale.
     It was in the years of repeat purchases that&nbsp;followed.</p>
 """ + foot('<span class="src">Source: Becoming An Exponential Entrepreneur, Ch. 1 &middot; Icy Hot</span>')),
-    dict(slide_class="slide--band", body="""
+    dict(slide_class="slide--band", cases=["icy-hot"], strategies=[14, 15], body="""
     <div class="band"><span class="band-title">The Transformed You</span>
     <span class="band-tag">Case in Point &middot; Icy Hot</span></div>
     <h1 class="headline">Fifteen months later, everyone could see
@@ -810,7 +881,7 @@ DEMO_SLIDES = [
     Same market. Opposite&nbsp;minds.</p>
     <div class="foot"><span>The Incremental Zone</span><span>The Abraham Group</span></div>
 """),
-    dict(slide_class="slide--band", body="""
+    dict(slide_class="slide--band", cases=["beverly-hills-diamond"], strategies=[26, 38], body="""
     <div class="band"><span class="band-title">The Incremental Zone</span>
     <span class="band-tag">A Tale of Two Diamond Companies</span></div>
     <h1 class="headline">The brilliant copywriter won every sale &mdash;
@@ -822,7 +893,7 @@ DEMO_SLIDES = [
       <li>First-year net: <b>$25+&nbsp;million.</b></li>
     </ul>
 """ + foot('<span class="src">Source: Becoming An Exponential Entrepreneur, Ch. 2</span>')),
-    dict(slide_class="slide--band", body="""
+    dict(slide_class="slide--band", cases=["beverly-hills-diamond"], strategies=[26, 38], body="""
     <div class="band"><span class="band-title">The Incremental Zone</span>
     <span class="band-tag">The Distinction</span></div>
     <p class="kicker">What that means</p>
@@ -832,7 +903,7 @@ DEMO_SLIDES = [
     <p class="sub" style="margin-top:0.6em; font-style:italic;">The single most important
     distinction in this&nbsp;book.</p>
 """ + foot('<span class="src">Source: Becoming An Exponential Entrepreneur, Ch. 2</span>')),
-    dict(slide_class="slide--band", body="""
+    dict(slide_class="slide--band", cases=["beverly-hills-diamond"], strategies=[26, 38], body="""
     <div class="band"><span class="band-title">The Incremental Zone</span>
     <span class="band-tag">The Distinction</span></div>
     <div style="display:flex; flex-direction:column; gap:0.55em; margin-top:0.2em;">
@@ -862,7 +933,9 @@ DEMO_SLIDES = [
     else&nbsp;does.</p>
     <div class="foot"><span>The Knowledge Asymmetry</span><span>The Abraham Group</span></div>
 """),
-    dict(slide_class="slide--band", body="""
+    dict(slide_class="slide--band",
+         cases=["enterprise-rent-a-car", "cirque-du-soleil", "costco-membership", "dyson-vacuum", "hermes-scarcity"],
+         strategies=[39], body="""
     <div class="band"><span class="band-title">The Knowledge Asymmetry</span>
     <span class="band-tag">Case in Point &times; 5</span></div>
     <h1 class="headline" style="font-size:1.75em;">Five industries. Five fixed assumptions.
@@ -955,6 +1028,263 @@ def render_demo():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Becoming An Exponential Entrepreneur &mdash; The Mind Layer</title>
+<style>
+{TOKENS_CSS}
+{SLIDE_CSS}
+/* JS-off fallback: all slides render as a vertical linear stack */
+body {{ display: block; }}
+.slide {{ margin: 2.5vmin auto; }}
+</style>
+</head>
+<body>
+{joined}
+{DECK_NAV}
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------------------
+# STRATEGY-PROOF DEMO — five strategies from the 97, each proven by a real
+# documented case (registry-enforced, no repeats) and closed with an
+# application slide: stupid easy to start · silly not to sustain · geometric
+# weave. Grammar per STRATEGY-PROOF-SYSTEM.md. Jay's strategy names verbatim.
+# ---------------------------------------------------------------------------
+
+def proof_band(no, name, tag):
+    return (f'<div class="band"><span class="band-title">&#8470;{no} &middot; {name}</span>'
+            f'<span class="band-tag">{tag}</span></div>')
+
+
+STRATEGY_PROOF_SLIDES = [
+    dict(slide_class="slide--ink", body="""
+    <p class="kicker">The Abraham Group &middot; Working Session</p>
+    <h1 class="titan">Five Strategies,<br>Proven</h1>
+    <div class="gold-rule"></div>
+    <p class="sub" style="font-size:1em;">Real businesses. Documented numbers. One case per strategy,
+    never repeated &mdash; and one move you can start before&nbsp;Monday.</p>
+    <div class="foot"><span>Jay Abraham &mdash; The $75 Billion Advisor of Advisors</span>
+    <span>abraham.com</span></div>
+"""),
+    dict(slide_class="", body="""
+    <p class="kicker">How this session works</p>
+    <h1 class="headline">Before every proof, you will write down
+    a&nbsp;guess.</h1>
+    <ul class="bullets bullets--wide" style="font-size:0.9em;">
+      <li>The question comes <b>before</b> the number &mdash; write your guess.</li>
+      <li>The gap between guess and figure is where the learning lives.</li>
+      <li>Every strategy ends with <b>one move</b> &mdash; startable this week.</li>
+    </ul>
+""" + foot("Keep the card &mdash; it leaves the room with you")),
+
+    # --- №4 Preeminence · river-pools -------------------------------------
+    dict(strategies=[4], body=proof_band(4, "Preeminence", "The Strategy") + """
+    <p class="kicker">The want, named</p>
+    <h1 class="headline">You are not a vendor. You are the most trusted
+    advisor your clients&nbsp;have.</h1>
+    <p class="sub" style="font-size:1em;">Tell them what they need to hear &mdash; even when it costs you
+    the sale. The position compounds; the pitch&nbsp;erodes.</p>
+    <p class="sub" style="font-size:1em; margin-top:0.5em; font-weight:bold; color:var(--gold-deep);">Write
+    your guess: what happens to a contractor who publishes the one price
+    everyone else&nbsp;hides?</p>
+""" + foot("&#8470;4 &middot; Preeminence"), slide_class="slide--band"),
+    dict(strategies=[4, 62], cases=["river-pools-answers"], slide_class="slide--band",
+         body=proof_band(4, "Preeminence", "Proof &middot; River Pools & Spas") + """
+    <h1 class="headline" style="font-size:1.55em;">The pool builder who told buyers the
+    price everyone hid became the best-selling installer in&nbsp;America.</h1>
+    <p style="font-size:2.2em; font-weight:bold; color:var(--gold-deep); line-height:1.05;
+    margin:0.15em 0;">80%</p>
+    <p class="body-xl" style="font-size:1.05em; max-width:24em;">of prospects who read 30+ of his honest answers bought on the call.
+    One priced-question article alone brought <b>$2M+ in tracked sales</b>
+    to a 20-person Virginia contractor.</p>
+""" + foot('<span class="src">Source: NYT 2013 &middot; They Ask, You Answer (Sheridan)<!-- registry: river-pools-answers --></span>')),
+    dict(strategies=[4], slide_class="slide--band",
+         body=proof_band(4, "Preeminence", "Your Move") + """
+    <p class="kicker">Your move</p>
+    <ul class="bullets bullets--wide" style="font-size:0.9em;">
+      <li><b>Stupid easy to start:</b> this week, answer in writing the one question
+      prospects ask that your industry refuses to answer.</li>
+      <li><b>Silly not to sustain:</b> one honest answer per week is 52 trust assets
+      a year &mdash; each one sells while you sleep.</li>
+      <li><b>The geometry:</b> trust multiplies every transaction the other 96
+      strategies produce &mdash; &#8470;14 &middot; &#8470;33 &middot; &#8470;62 all compound through it.</li>
+    </ul>
+""" + foot("When a prospect asks my price this week, I will answer &mdash; fully")),
+
+    # --- №14 Your Life-Time Value · sewell --------------------------------
+    dict(strategies=[14], slide_class="slide--band",
+         body=proof_band(14, "Your Life-Time Value", "The Strategy") + """
+    <p class="kicker">The want, named</p>
+    <h1 class="headline">Until you know what a client is worth,
+    every decision is a&nbsp;guess.</h1>
+    <p class="sub" style="font-size:1em;">The first sale is not the business. It is the doorway to
+    the business.</p>
+    <p class="sub" style="font-size:1em; margin-top:0.5em; font-weight:bold; color:var(--gold-deep);">Write
+    your guess: what is one loyal client worth to a car dealership &mdash;
+    over a&nbsp;lifetime?</p>
+""" + foot("&#8470;14 &middot; Your Life-Time Value")),
+    dict(strategies=[14, 40], cases=["sewell-cadillac-332k"], slide_class="slide--band",
+         body=proof_band(14, "Your Life-Time Value", "Proof &middot; Sewell Cadillac, Dallas") + """
+    <h1 class="headline" style="font-size:1.55em;">A Dallas dealer priced one handshake
+    at $332,000 &mdash; and built a dynasty on not losing&nbsp;it.</h1>
+    <p style="font-size:2.2em; font-weight:bold; color:var(--gold-deep); line-height:1.05;
+    margin:0.15em 0;">$332,000</p>
+    <p class="body-xl" style="font-size:1.05em; max-width:24em;">One loyal client: ~10 cars plus parts and service over a lifetime.
+    Loaner cars and Saturday service became <b>insurance on a third of
+    a million dollars</b>.</p>
+""" + foot('<span class="src">Source: Customers for Life, Sewell &amp; Brown (1990)<!-- registry: sewell-cadillac-332k --></span>')),
+    dict(strategies=[14], slide_class="slide--band",
+         body=proof_band(14, "Your Life-Time Value", "Your Move") + """
+    <p class="kicker">Your move</p>
+    <ul class="bullets bullets--wide" style="font-size:0.9em;">
+      <li><b>Stupid easy to start:</b> Monday, 9:00am &mdash; pull ten first-time clients
+      and follow twelve months of their purchases. Name your number.</li>
+      <li><b>Silly not to sustain:</b> the number re-prices everything &mdash; every ad,
+      every guarantee, every hire gets a budget the day you know it.</li>
+      <li><b>The geometry:</b> &#8470;14 is the fuel gauge for &#8470;25 &mdash; all three
+      ways to grow run on knowing what a client is&nbsp;worth.</li>
+    </ul>
+""" + foot("Monday 9:00am: ten clients, twelve months, one number")),
+
+    # --- №28 De-Risking Risk Factors · bugs burger -------------------------
+    dict(strategies=[28], slide_class="slide--band",
+         body=proof_band(28, "De-Risking Risk Factors", "The Strategy") + """
+    <p class="kicker">The want, named</p>
+    <h1 class="headline">Whoever carries the risk owns the&nbsp;sale.</h1>
+    <p class="sub" style="font-size:1em;">Your client hesitates because saying yes costs them something
+    if you're wrong. Move that cost to your side of the table &mdash; and price
+    accordingly.</p>
+    <p class="sub" style="font-size:1em; margin-top:0.5em; font-weight:bold; color:var(--gold-deep);">Write your guess: how much more can you charge when you guarantee
+    the <span class="caps">outcome</span>?</p>
+""" + foot("&#8470;28 &middot; De-Risking Risk Factors")),
+    dict(strategies=[28, 15], cases=["bugs-burger-guarantee"], slide_class="slide--band",
+         body=proof_band(28, "De-Risking Risk Factors", "Proof &middot; 'Bugs' Burger Bug Killers, Miami") + """
+    <h1 class="headline" style="font-size:1.55em;">The exterminator who guaranteed the
+    outcome charged ten times the market&nbsp;price.</h1>
+    <p style="font-size:2.2em; font-weight:bold; color:var(--gold-deep); line-height:1.05;
+    margin:0.15em 0;">10&times;</p>
+    <p class="body-xl" style="font-size:1.05em; max-width:24em;">A Miami family firm sold pest <b>elimination</b>: no pay until they're
+    gone; fail, and 12 months come back plus a year of a competitor.
+    Hotels lined up to pay it.</p>
+""" + foot('<span class="src">Source: Inc. 1984 &middot; Hart, HBR 1988<!-- registry: bugs-burger-guarantee --></span>')),
+    dict(strategies=[28], slide_class="slide--band",
+         body=proof_band(28, "De-Risking Risk Factors", "Your Move") + """
+    <p class="kicker">Your move</p>
+    <ul class="bullets bullets--wide" style="font-size:0.9em;">
+      <li><b>Stupid easy to start:</b> in your next proposal, move one risk from
+      their side of the table to yours &mdash; and say so in one plain sentence.</li>
+      <li><b>Silly not to sustain:</b> the guarantee costs you the rare failure;
+      it earns you every hesitant yes you're losing today.</li>
+      <li><b>The geometry:</b> &#8470;28 multiplies conversion on traffic you already
+      paid for &mdash; it compounds &#8470;25 and funds &#8470;15's premium&nbsp;pricing.</li>
+    </ul>
+""" + foot("Next proposal: one risk crosses the table, in writing")),
+
+    # --- №44 Barter · pepsi -------------------------------------------------
+    dict(strategies=[44], slide_class="slide--band",
+         body=proof_band(44, "Barter: Becoming a Barter Baron", "The Strategy") + """
+    <p class="kicker">The want, named</p>
+    <h1 class="headline">You can buy almost anything with what your business
+    already wastes.</h1>
+    <p class="sub" style="font-size:1em;">Idle hours, empty seats, unsold space &mdash; perishable capacity
+    priced in trade is money that was evaporating&nbsp;anyway.</p>
+    <p class="sub" style="font-size:1em; margin-top:0.5em; font-weight:bold; color:var(--gold-deep);">Write
+    your guess: what is the largest barter deal ever documented?</p>
+""" + foot("&#8470;44 &middot; Barter: Becoming a Barter Baron")),
+    dict(strategies=[44], cases=["pepsi-soviet-barter"], slide_class="slide--band",
+         body=proof_band(44, "Barter: Becoming a Barter Baron", "Proof &middot; PepsiCo–USSR") + """
+    <h1 class="headline" style="font-size:1.55em;">Pepsi sold $3 billion of soda to a
+    country with no&nbsp;money.</h1>
+    <p style="font-size:2.2em; font-weight:bold; color:var(--gold-deep); line-height:1.05;
+    margin:0.15em 0;">$3B</p>
+    <p class="body-xl" style="font-size:1.05em; max-width:24em;">Rubles couldn't leave the USSR &mdash; so Pepsi took <b>Stolichnaya
+    rights, seventeen submarines, and oil tankers</b> instead of cash.
+    No money ever crossed the border.</p>
+""" + foot('<span class="src">Source: UPI &middot; NYT, April 1990<!-- registry: pepsi-soviet-barter --></span>')),
+    dict(strategies=[44], slide_class="slide--band",
+         body=proof_band(44, "Barter: Becoming a Barter Baron", "Your Move") + """
+    <p class="kicker">Your move</p>
+    <ul class="bullets bullets--wide" style="font-size:0.9em;">
+      <li><b>Stupid easy to start:</b> list your three most perishable capacities
+      &mdash; hours, seats, space &mdash; and what they'd buy at full trade value.</li>
+      <li><b>Silly not to sustain:</b> capacity spoils daily; every unlisted idle
+      hour is inventory you paid for and threw away.</li>
+      <li><b>The geometry:</b> &#8470;44 runs on &#8470;27 &mdash; other people's resources
+      &mdash; and turns &#8470;7's sunk costs into a second&nbsp;currency.</li>
+    </ul>
+""" + foot("Before Friday: three perishable capacities, priced in trade")),
+
+    # --- №5 Power Parthenon · zingermans -----------------------------------
+    dict(strategies=[5], slide_class="slide--band",
+         body=proof_band(5, "Power Parthenon Strategy", "The Strategy") + """
+    <p class="kicker">The want, named</p>
+    <h1 class="headline">Most businesses are built on one column.
+    The Parthenon has&nbsp;nine.</h1>
+    <p class="sub" style="font-size:1em;">A single revenue source is a single point of failure. Each new
+    pillar is its own profit center &mdash; and steadies all the&nbsp;others.</p>
+    <p class="sub" style="font-size:1em; margin-top:0.5em; font-weight:bold; color:var(--gold-deep);">Write
+    your guess: how many revenue pillars can one delicatessen&nbsp;hold?</p>
+""" + foot("&#8470;5 &middot; Power Parthenon Strategy")),
+    dict(strategies=[5], cases=["zingermans-parthenon"], slide_class="slide--band",
+         body=proof_band(5, "Power Parthenon Strategy", "Proof &middot; Zingerman's, Ann Arbor") + """
+    <h1 class="headline" style="font-size:1.55em;">One deli that refused to franchise built
+    eleven pillars in one town &mdash; and out-earned the chain it never&nbsp;became.</h1>
+    <p style="font-size:2.2em; font-weight:bold; color:var(--gold-deep); line-height:1.05;
+    margin:0.15em 0;">11 pillars &middot; $80M+</p>
+    <p class="body-xl" style="font-size:1.05em; max-width:24em;">Bakehouse, creamery, coffee, roadhouse, mail order, even a training
+    company selling their methods &mdash; every pillar feeds the others,
+    in one&nbsp;zip&nbsp;code.</p>
+""" + foot('<span class="src">Source: zingermanscommunity.com &middot; Forbes/Burlingham 2016<!-- registry: zingermans-parthenon --></span>')),
+    dict(strategies=[5], slide_class="slide--band",
+         body=proof_band(5, "Power Parthenon Strategy", "Your Move") + """
+    <p class="kicker">Your move</p>
+    <ul class="bullets bullets--wide" style="font-size:0.9em;">
+      <li><b>Stupid easy to start:</b> name your second pillar and give it an owner
+      before Friday. Not build it &mdash; name it.</li>
+      <li><b>Silly not to sustain:</b> each pillar you add multiplies through every
+      pillar you have &mdash; that is geometric growth, not addition.</li>
+      <li><b>The geometry:</b> every pillar runs its own &#8470;25 &mdash; and every
+      partner (&#8470;6) is a pillar someone else already&nbsp;built.</li>
+    </ul>
+""" + foot("Before Friday: the second pillar has a name and an owner")),
+
+    # --- close ---------------------------------------------------------------
+    dict(slide_class="", body="""
+    <p class="kicker">Your move &mdash; before you stand up</p>
+    <h1 class="display" style="font-size:2.5em; max-width:14em;">Write one if&ndash;then.
+    Then tell the person next to&nbsp;you.</h1>
+    <div class="gold-rule" style="margin:0.55em 0 0.7em;"></div>
+    <p class="body-xl">&ldquo;Monday at 9:00am, when I open my calendar,
+    I will <span style="color:var(--gold-deep); font-weight:bold;">_____________</span>.&rdquo;</p>
+    <p class="sub" style="margin-top:0.6em;">One move, one trigger, one witness.
+    That is the whole assignment.</p>
+""" + foot("Written, spoken, scheduled &mdash; before the room empties")),
+    dict(slide_class="slide--ink", body="""
+    <p class="kicker">Thank you</p>
+    <h1 class="titan">Five Strategies,<br>Proven</h1>
+    <div class="gold-rule"></div>
+    <p class="sub" style="font-size:1em;">Five of ninety-seven. Every one of them is documented,
+    real, and already working in a business smaller than&nbsp;yours.</p>
+    <div class="foot"><span>Jay Abraham &mdash; The Abraham Group</span>
+    <span>abraham.com</span></div>
+"""),
+]
+
+
+def render_strategy_proofs():
+    sections = []
+    total = len(STRATEGY_PROOF_SLIDES)
+    for n, s in enumerate(STRATEGY_PROOF_SLIDES, start=1):
+        body = s["body"].replace("Slide N of NN", f"Slide {n} of {total}")
+        sections.append(f'  <section class="slide {s.get("slide_class", "")}">\n{body}\n  </section>')
+    joined = "\n\n".join(sections)
+    return f"""<!-- @dsCard group="Demo Deck" name="Five Strategies, Proven (strategy-proof grammar)" subtitle="Real documented cases, registry-enforced no repeats, start/sustain/weave moves" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Strategies, Proven &mdash; Jay Abraham strategy-proof demo</title>
 <style>
 {TOKENS_CSS}
 {SLIDE_CSS}
@@ -1104,6 +1434,14 @@ body {{ display: block; }}
 
 
 def main():
+    strategies, registry = load_canon()
+    if len(sys.argv) > 1 and sys.argv[1] == "coverage":
+        print(coverage_report(strategies, registry))
+        return
+    by_id = {s["id"]: s for s in SLIDES}
+    validate_deck("deck-starter", [by_id[sid] for sid in DECK_ORDER], strategies, registry)
+    validate_deck("demo-exponential-entrepreneur", DEMO_SLIDES, strategies, registry)
+    validate_deck("demo-strategy-proofs", STRATEGY_PROOF_SLIDES, strategies, registry)
     os.makedirs(PREVIEW, exist_ok=True)
     written = []
     for d in FOUNDATIONS:
@@ -1124,6 +1462,24 @@ def main():
     with open(demo_path, "w") as f:
         f.write(render_demo())
     written.append(demo_path)
+    proofs_path = os.path.join(OUT, "demo-strategy-proofs.html")
+    with open(proofs_path, "w") as f:
+        f.write(render_strategy_proofs())
+    written.append(proofs_path)
+    # self-maintaining registry: record which decks use each case
+    reg_path = os.path.join(DATA, "case-registry.json")
+    reg = json.load(open(reg_path))
+    deck_usage = {
+        "deck-starter.html": [by_id[sid] for sid in DECK_ORDER],
+        "demo-exponential-entrepreneur.html": DEMO_SLIDES,
+        "demo-strategy-proofs.html": STRATEGY_PROOF_SLIDES,
+    }
+    for c in reg["cases"]:
+        for deck, slides in deck_usage.items():
+            used = any(c["id"] in s.get("cases", []) for s in slides)
+            if used and deck not in c["used_in"]:
+                c["used_in"].append(deck)
+    json.dump(reg, open(reg_path, "w"), indent=1)
     for p in written:
         print("wrote", os.path.relpath(p, OUT))
 
