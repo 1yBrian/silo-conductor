@@ -1,0 +1,65 @@
+<!-- @dsCard group="Foundations" name="Color — three families" subtitle="Paper · ink · gold. Color is emphasis, never decoration." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jay Abraham deck &mdash; Color — three families</title>
+<style>
+
+:root {
+  --paper: #FAF8F3;       /* warm paper — the default ground */
+  --white: #FFFFFF;
+  --ink: #1A1814;         /* near-black warm ink — Abraham band black */
+  --ink-soft: #3D3830;    /* secondary ink for support copy */
+  --muted: #6B6355;       /* footers + chrome only, never body */
+  --gold: #C8901C;        /* Abraham Group amber — bands, dividers, bullets */
+  --gold-deep: #8A6410;   /* text-safe gold — kickers, small accents */
+  --gold-soft: #F3E9CE;   /* gold tint — panels, table stripes */
+  --rule: #DCD3BE;        /* hairline rules on paper */
+  --stage: #211E18;       /* display-mode backdrop behind the slide */
+}
+
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background: var(--paper); color: var(--ink); font-family: Georgia, 'Times New Roman', serif;
+  padding: 40px; line-height: 1.5; max-width: 1080px; margin: 0 auto; }
+h1 { font-size: 34px; margin-bottom: 6px; letter-spacing: -0.01em; }
+.lede { color: var(--ink-soft); font-size: 17px; margin-bottom: 26px; max-width: 70ch; }
+h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold-deep);
+  margin: 26px 0 12px; }
+table { border-collapse: collapse; width: 100%; }
+.two-col { columns: 2; column-gap: 44px; }
+.two-col li { break-inside: avoid; }
+@media (max-width: 760px) { .two-col { columns: 1; } }
+
+</style>
+</head>
+<body>
+
+  <h1>Three color families. Never more.</h1>
+  <p class="lede">Ink on paper for everything that carries meaning. Gold for structure and
+  emphasis. Dark surfaces are earned &mdash; title, divider, quote &mdash; and every dark
+  surface converts to light paper in print mode.</p>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px;">
+    <div><div style="height:86px; background:#FAF8F3; border:1px solid #DCD3BE;"></div>
+      <b>paper</b> #FAF8F3<br><span style="color:#6B6355; font-size:14px;">default ground</span></div>
+    <div><div style="height:86px; background:#1A1814;"></div>
+      <b>ink</b> #1A1814<br><span style="color:#6B6355; font-size:14px;">all body text &middot; bands</span></div>
+    <div><div style="height:86px; background:#C8901C;"></div>
+      <b>gold</b> #C8901C<br><span style="color:#6B6355; font-size:14px;">dividers &middot; bullets &middot; rules</span></div>
+    <div><div style="height:86px; background:#8A6410;"></div>
+      <b>gold-deep</b> #8A6410<br><span style="color:#6B6355; font-size:14px;">kickers &middot; text-safe gold</span></div>
+    <div><div style="height:86px; background:#F3E9CE; border:1px solid #DCD3BE;"></div>
+      <b>gold-soft</b> #F3E9CE<br><span style="color:#6B6355; font-size:14px;">panels &middot; diagram fills</span></div>
+    <div><div style="height:86px; background:#6B6355;"></div>
+      <b>muted</b> #6B6355<br><span style="color:#6B6355; font-size:14px;">footers only &mdash; never body</span></div>
+  </div>
+  <h2>Contrast law</h2>
+  <p style="max-width:70ch;">Dark ink on light paper, or the full reverse &mdash; no mid-tones for
+  meaning-bearing text. Verified pairs: ink on paper &middot; paper on ink &middot; ink on gold
+  &middot; gold-deep on paper (kickers and large bold accents only) &middot; gold on ink
+  (band tags and dark-slide accents &mdash; measured &asymp;6:1).</p>
+
+</body>
+</html>

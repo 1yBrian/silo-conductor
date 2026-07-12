@@ -1,0 +1,871 @@
+#!/usr/bin/env python3
+"""
+JAY ABRAHAM PRESENTATION DESIGN SYSTEM — build engine.
+
+Single source of truth for the Silo/Jay Abraham slide template system.
+Generates:
+  preview/*.html      — one self-contained card per component, first line carries
+                        the @dsCard marker so /design-sync + claude.ai/design can
+                        index them into a Design System pane.
+  deck-starter.html   — a full copyable deck shell (display mode + print mode)
+                        with keyboard navigation and one instance of every slide.
+
+Edit THIS file, then run `python3 build.py`. Never hand-edit preview/ output —
+fix the engine, not the instance.
+
+Readability law (non-negotiable, from COOK.md Presentation Specialist spec,
+tightened to Brian's ask — readable by an 86-year-old from 8 feet away):
+  - body >= 24pt equivalent (hard floor 18pt), key claims >= 28pt, titles 48-72pt
+  - dark ink on light paper, or full reverse — no mid-tones for meaning-bearing text
+  - one idea per slide · headers are conclusions · max 6 bullets · one emphasis channel
+  - three color families max: ink, gold, paper
+  - print mode converts every dark surface to light paper (Brian, 2026-07-01)
+"""
+
+import os
+import re
+
+OUT = os.path.dirname(os.path.abspath(__file__))
+PREVIEW = os.path.join(OUT, "preview")
+
+# ---------------------------------------------------------------------------
+# TOKENS — the three families: paper, ink, gold. Georgia everywhere.
+# Screen slide = 1280x720 CSS px, root font 32px (= 18pt at print scale).
+# Print slide = 10in x 5.625in, root font 18pt. All sizes in em off the root.
+# 1em root = 32px screen = 18pt print/Google Slides.
+# ---------------------------------------------------------------------------
+
+TOKENS_CSS = """
+:root {
+  --paper: #FAF8F3;       /* warm paper — the default ground */
+  --white: #FFFFFF;
+  --ink: #1A1814;         /* near-black warm ink — Abraham band black */
+  --ink-soft: #3D3830;    /* secondary ink for support copy */
+  --muted: #6B6355;       /* footers + chrome only, never body */
+  --gold: #C8901C;        /* Abraham Group amber — bands, dividers, bullets */
+  --gold-deep: #8A6410;   /* text-safe gold — kickers, small accents */
+  --gold-soft: #F3E9CE;   /* gold tint — panels, table stripes */
+  --rule: #DCD3BE;        /* hairline rules on paper */
+  --stage: #211E18;       /* display-mode backdrop behind the slide */
+}
+"""
+
+# Shared slide chassis. Every size is em-relative to .slide so the same
+# markup renders on screen (responsive) and in print (fixed inches).
+SLIDE_CSS = """
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--stage);
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2vmin;
+}
+.slide {
+  position: relative;
+  width: min(96vw, 1280px);
+  aspect-ratio: 16 / 9;
+  font-size: min(2.5vw, 32px);   /* 32px root at full width = 18pt print scale */
+  background: var(--paper);
+  color: var(--ink);
+  padding: 4.2% 5.5%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 14px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* --- persistent section band (the orbit anchor) ------------------------- */
+.slide--band { padding-top: 9.5%; }
+.band {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: var(--ink);
+  color: var(--white);
+  border-bottom: 0.22em solid var(--gold);
+  padding: 0.55em 5.5% 0.5em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+}
+.band .band-title {
+  font-size: 0.8em;                 /* ~22pt — matches Jay's band headers */
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+.band .band-tag {
+  font-size: 0.72em;                /* 13pt chrome floor — nothing smaller, ever */
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* --- type roles ---------------------------------------------------------- */
+.kicker {
+  font-size: 0.75em;                /* 24px / 13.5pt — floor-safe */
+  font-weight: bold;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 0.6em;
+}
+.headline {
+  font-size: 2.25em;                /* 72px / ~40pt — the conclusion, not the topic */
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  font-weight: bold;
+  margin: 0 0 0.35em;
+  max-width: 15em;
+}
+.slide--band .headline {
+  font-size: 2em;                   /* 64px / 36pt — leaves room for the band + bullets */
+  max-width: 17em;
+}
+.headline .gold { color: var(--gold-deep); }
+.display {
+  font-size: 3em;                   /* 96px / 54pt — divider scale */
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  font-weight: bold;
+}
+.titan {
+  font-size: 3.5em;                 /* 112px / ~63pt — title-slide scale */
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  font-weight: bold;
+}
+.sub {
+  font-size: 1.125em;               /* 36px / ~20pt */
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 26em;
+}
+.body-xl {
+  font-size: 1.5em;                 /* 48px / 27pt — single-statement scale */
+  line-height: 1.4;
+  max-width: 18em;
+}
+.bullets { list-style: none; margin-top: 0.2em; }
+.bullets li {
+  font-size: 1.375em;               /* 44px / ~24.75pt — bullet body */
+  line-height: 1.35;
+  margin: 0.34em 0;
+  padding-left: 1.05em;
+  position: relative;
+  max-width: 22em;
+}
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.46em;
+  width: 0.38em; height: 0.38em;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.bullets b { font-weight: bold; }
+.caps { text-transform: uppercase; letter-spacing: 0.02em; }
+
+/* --- footer rail (every content slide carries it) ------------------------ */
+.foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2em;
+  font-size: 0.72em;                /* 23px / 13pt — chrome floor */
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 0.55em;
+}
+.foot .src { font-style: italic; }
+.presenter-note {
+  font-size: 0.8em;
+  font-style: italic;
+  color: var(--muted);
+  border-top: 1px dashed var(--rule);
+  padding-top: 0.5em;
+  margin-top: 0.7em;
+  max-width: 30em;
+}
+
+/* --- dark + gold surfaces (earned darkness: title, divider, quote) ------- */
+.slide--ink { background: var(--ink); color: var(--paper); }
+.slide--ink .sub { color: var(--gold-soft); }
+.slide--ink .foot { color: var(--gold-soft); border-top-color: #3A362E; opacity: 0.85; }
+.slide--ink .kicker { color: var(--gold); }
+.slide--gold { background: var(--gold); color: var(--ink); }
+.slide--gold .kicker { color: var(--ink); opacity: 0.82; }
+.slide--gold .foot { color: var(--ink); border-top-color: rgba(26, 24, 20, 0.5); opacity: 0.9; }
+.gold-rule {
+  width: 3.4em; height: 0.22em;
+  background: var(--gold);
+  margin: 0.8em 0 1em;
+}
+.slide--gold .gold-rule { background: var(--ink); }
+
+/* --- print mode: every surface converts to light paper ------------------- */
+@page { size: letter landscape; margin: 0.45in; }
+@media print {
+  body { background: #fff; display: block; padding: 0; }
+  .slide {
+    width: 10in;
+    height: 5.625in;
+    aspect-ratio: auto;
+    font-size: 18pt;
+    box-shadow: none;
+    border-radius: 0;
+    break-after: page;
+    page-break-after: always;
+    margin: 0 auto;
+    border: 1px solid var(--rule);
+  }
+  .slide--ink, .slide--gold { background: var(--paper); color: var(--ink); }
+  .slide--ink .sub, .slide--gold .sub { color: var(--ink-soft); }
+  .slide--ink .foot, .slide--gold .foot { color: var(--muted); border-top-color: var(--rule); opacity: 1; }
+  .slide--ink .kicker, .slide--gold .kicker { color: var(--gold-deep); opacity: 1; }
+  .slide--gold .gold-rule, .gold-rule { background: var(--gold); }
+  .band { background: transparent; color: var(--ink); border-bottom: 3pt solid var(--gold); }
+  .band .band-tag { color: var(--gold-deep); }
+  .roof { background: transparent !important; color: var(--ink) !important; border: 2pt solid var(--ink); }
+  .presenter-note { display: none; }
+  .no-print { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+"""
+
+# ---------------------------------------------------------------------------
+# Slide definitions. Each: id · group · name · subtitle · slide_class · body.
+# Sample copy is verified Abraham canon only (abraham.com 2025-26 register,
+# BM2/UNSTOP corpus). Clients, never customers. Bullets, never numbers.
+# ---------------------------------------------------------------------------
+
+FOOT = ('<div class="foot"><span>{left}</span>'
+        '<span>The Abraham Group &middot; Slide {n} of {total}</span></div>')
+
+
+def foot(left, n="N", total="NN"):
+    return FOOT.format(left=left, n=n, total=total)
+
+
+SLIDES = [
+    # ------------------------------------------------------------- core ----
+    dict(
+        id="01-title",
+        group="Core Slides",
+        name="Title (bookend)",
+        subtitle="Opens and closes the deck — stakes stated, black + gold brand ground",
+        slide_class="slide--ink",
+        body="""
+    <p class="kicker">The Abraham Group &middot; Private Briefing</p>
+    <h1 class="titan">Three Ways to Grow<br>Any Business</h1>
+    <div class="gold-rule"></div>
+    <p class="sub">Advanced lessons in exponential thinking &mdash; the strategic lens
+    behind $75B in revenue breakthroughs across 10,000+&nbsp;companies.</p>
+    <div class="foot"><span>Jay Abraham &mdash; The $75 Billion Advisor of Advisors</span>
+    <span>abraham.com</span></div>
+""",
+    ),
+    dict(
+        id="02-section-divider",
+        group="Core Slides",
+        name="Section divider (gold)",
+        subtitle="A gold title slide defines a section — repeat before each new movement",
+        slide_class="slide--gold",
+        body="""
+    <p class="kicker">Section Three</p>
+    <h1 class="display">The Power Parthenon<br>of Geometric Growth</h1>
+    <div class="gold-rule"></div>
+    <p class="sub" style="color:inherit; opacity:.85; font-weight:bold;">From one
+    pillar of revenue to many &mdash; each one its own profit center.</p>
+    <div class="foot"><span>Power Parthenon</span><span>The Abraham Group</span></div>
+""",
+    ),
+    dict(
+        id="03-header-bullets",
+        group="Core Slides",
+        name="Header + bullets (the workhorse)",
+        subtitle="Persistent section band + conclusion headline + max 6 gold-dot bullets",
+        slide_class="slide--band",
+        body="""
+    <div class="band"><span class="band-title">The Strategy of Preeminence</span>
+    <span class="band-tag">Advanced Strategy</span></div>
+    <h1 class="headline">Your clients trust you to act in their
+    best&nbsp;interest.</h1>
+    <ul class="bullets">
+      <li><b>Fall in love with your clients</b> &mdash; not your product.</li>
+      <li>A client is a person <b>under your protection.</b></li>
+      <li>Say what they <b>need</b> to hear &mdash; not what they want.</li>
+      <li>The advisor compounds. The vendor erodes.</li>
+    </ul>
+""" + foot(""),
+    ),
+    dict(
+        id="04-header-statement",
+        group="Core Slides",
+        name="Header + single statement",
+        subtitle="Band header + one claim at 27pt — for the beat that needs air",
+        slide_class="slide--band",
+        body="""
+    <div class="band"><span class="band-title">The Strategy of Preeminence</span>
+    <span class="band-tag">Advanced Strategy</span></div>
+    <p class="kicker">The position, chosen</p>
+    <p class="body-xl">You are seen as the <b>only viable choice</b> &mdash; the most
+    trusted advisor &mdash; <b class="caps">for life</b> &mdash; in whatever category
+    and price point you&nbsp;serve.</p>
+""" + foot(""),
+    ),
+    dict(
+        id="05-big-claim",
+        group="Core Slides",
+        name="Big claim",
+        subtitle="One Ogilvy-scale claim owns the slide — no band, no bullets",
+        slide_class="",
+        body="""
+    <p class="kicker">The premise</p>
+    <h1 class="display" style="max-width:12em;">There are only
+    <span style="color:var(--gold-deep);">three ways</span> to grow any business.<br>
+    Any&nbsp;business.</h1>
+    <div class="gold-rule"></div>
+    <p class="sub">Do any one and you grow linearly. Combine them and you grow
+    exponentially.</p>
+""" + foot("Three Ways to Grow", "2", "18"),
+    ),
+    dict(
+        id="06-what-that-means",
+        group="Core Slides",
+        name="&ldquo;What that means&rdquo; pivot",
+        subtitle="Jay's definition-pivot device — converts the claim into operator language",
+        slide_class="slide--band",
+        body="""
+    <div class="band"><span class="band-title">The Strategy of Preeminence</span>
+    <span class="band-tag">Advanced Strategy</span></div>
+    <p class="kicker">What that means</p>
+    <p class="body-xl">Not just you and your team knowing you're the best &mdash;
+    but your <b>market and clients</b> knowing it so compellingly that
+    <b>there's no&nbsp;contest.</b></p>
+""" + foot(""),
+    ),
+    dict(
+        id="07-claim-evidence-implication",
+        group="Core Slides",
+        name="Claim &rarr; evidence &rarr; implication",
+        subtitle="The COOK slide structure made literal — three stacked registers",
+        slide_class="slide--band",
+        body="""
+    <div class="band"><span class="band-title">The Strategy of Preeminence</span>
+    <span class="band-tag">Advanced Strategy</span></div>
+    <div style="display:flex; flex-direction:column; gap:0.55em; margin-top:0.2em;">
+      <div>
+        <p class="kicker" style="margin-bottom:0.15em;">The claim</p>
+        <p style="font-size:1.5em; font-weight:bold; line-height:1.25;">Preeminence outsells the market.</p>
+      </div>
+      <div>
+        <p class="kicker" style="margin-bottom:0.15em;">The evidence</p>
+        <p style="font-size:1.125em; line-height:1.4; color:var(--ink-soft); max-width:26em;">One
+        practitioner outsold their closest competition by <b>40%</b> with margins
+        <b>35% higher</b> &mdash; in the same market, at the same prices.</p>
+      </div>
+      <div>
+        <p class="kicker" style="margin-bottom:0.15em;">The implication</p>
+        <p style="font-size:1.125em; line-height:1.4; max-width:26em;">The most profitable position
+        in your market has <b>nothing to do with price.</b></p>
+      </div>
+    </div>
+""" + foot("Source: abraham.com &mdash; Strategy of Preeminence", "7", "18"),
+    ),
+    # ------------------------------------------------------------ proof ----
+    dict(
+        id="08-big-number",
+        group="Proof Slides",
+        name="Big number",
+        subtitle="The figure IS the argument — 90pt, labeled, sourced on-slide",
+        slide_class="",
+        body="""
+    <p class="kicker">The record</p>
+    <p style="font-size:5em; font-weight:bold; line-height:1; letter-spacing:-0.02em;
+    color:var(--gold-deep);">$75B</p>
+    <p class="body-xl" style="margin-top:0.25em;"><b>Documented revenue breakthroughs</b>
+    across 10,000+ companies in 1,000+ industries &mdash; over four decades.</p>
+""" + foot('<span class="src">Source: abraham.com</span>', "3", "18"),
+    ),
+    dict(
+        id="09-exemplar-grid",
+        group="Proof Slides",
+        name="Exemplar grid",
+        subtitle="Jay's stacked-brands proof wall — one claim over a clean name grid",
+        slide_class="slide--band",
+        body="""
+    <div class="band"><span class="band-title">The Strategy of Preeminence</span>
+    <span class="band-tag">Advanced Strategy</span></div>
+    <h1 class="headline" style="font-size:1.75em;">Preeminence is being seen as
+    the <span class="caps">only</span> viable&nbsp;choice.</h1>
+    <div style="display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between;
+    gap:0.4em 1em; font-size:0.95em; line-height:1.4; margin:0.35em 0 0.55em; font-weight:bold;">
+      <span>Apple</span><span>Amazon</span><span>The Ritz-Carlton</span><span>Netflix</span>
+      <span>FedEx</span><span>Disney</span><span>Costco</span><span>American Express</span>
+      <span>Toyota</span><span>Nordstrom</span><span>Marriott</span><span>JetBlue</span>
+      <span>Salesforce</span><span>Microsoft</span><span>Four Seasons</span><span>Patagonia</span>
+    </div>
+    <p class="sub" style="font-weight:bold;">The preeminent leaders in <span class="caps">their</span> fields.</p>
+""" + foot(""),
+    ),
+    dict(
+        id="10-quote",
+        group="Proof Slides",
+        name="Quote (the signature close)",
+        subtitle="Giant gold marks + the ethical-advantage quote — Jay's best slide, systematized",
+        slide_class="slide--ink",
+        body="""
+    <div aria-hidden="true" style="position:absolute; top:-0.1em; left:3%; font-size:8em;
+    line-height:1; color:var(--gold); opacity:0.92; font-family:Georgia,serif;">&ldquo;</div>
+    <blockquote style="font-size:1.35em; line-height:1.42; font-style:italic;
+    margin:1.05em 0 0.3em 1.15em; max-width:20em; z-index:1;">Your goal in business is &mdash;
+    &amp; always should be &mdash; to gain absolute ethical advantage by making a bigger
+    difference &mdash; by adding more value, by caring far more about the people you
+    serve &mdash; your clients, team, and vendors.</blockquote>
+    <p style="font-size:1em; color:var(--gold); font-weight:bold; margin:0.4em 0 0 1.6em;">&mdash; Jay Abraham</p>
+    <div class="foot" style="z-index:1;"><span class="src">Source: Unstoppable Business Growth
+    Playbook &mdash; TRBMII Sept 2024, closing slide</span><span>The Abraham Group</span></div>
+""",
+    ),
+    dict(
+        id="11-case-study",
+        group="Proof Slides",
+        name="Case study (labeled list)",
+        subtitle="Name — label: consequence. Two cases per slide maximum, never seven in a row",
+        slide_class="slide--band",
+        body="""
+    <div class="band"><span class="band-title">The Cost of Standing Still</span>
+    <span class="band-tag">Evidence</span></div>
+    <h1 class="headline" style="font-size:1.75em;">Companies that failed to grow
+    paid with the company&nbsp;itself.</h1>
+    <div style="display:flex; flex-direction:column; gap:0.7em; margin-top:0.3em;">
+      <p style="font-size:1.25em; line-height:1.45; max-width:24em;"><b>Eastman Kodak</b>
+      &mdash; <span style="color:var(--gold-deep); font-weight:bold;">Failure:</span>
+      reluctance to move from film to digital &mdash; a market it invented.</p>
+      <p style="font-size:1.25em; line-height:1.45; max-width:24em;"><b>Blockbuster</b>
+      &mdash; <span style="color:var(--gold-deep); font-weight:bold;">Failure:</span>
+      dismissed the subscription model while its clients walked to it.</p>
+    </div>
+""" + foot('<span class="src">Sources: Kodak Ch.&thinsp;11 filing, 2012 &middot; Blockbuster Ch.&thinsp;11 filing, 2010</span>'),
+    ),
+    # ---------------------------------------------------- diagrams + room ----
+    dict(
+        id="12-parthenon",
+        group="Diagram Slides",
+        name="Power Parthenon (redrawn)",
+        subtitle="The iconic diagram in brand gold/ink — horizontal labels, progressive build",
+        slide_class="",
+        body="""
+    <p class="kicker">The Power Parthenon</p>
+    <h1 class="headline" style="font-size:1.6em;">One pillar is a diving board.
+    Many pillars hold a roof.</h1>
+    <div style="display:flex; flex-direction:column; max-width:88%;
+    margin:0.55em auto 0; width:100%;">
+      <div class="roof" style="background:var(--ink); color:var(--paper); text-align:center;
+      font-weight:bold; font-size:0.95em; padding:0.45em 0; letter-spacing:0.06em;">REVENUE</div>
+      <div style="display:flex; gap:0.55em; justify-content:center; margin-top:0.28em;">
+        <div style="flex:1; background:var(--gold-soft); border:2px solid var(--gold);
+        border-top:0.28em solid var(--gold); min-height:4.6em; display:grid; place-items:center;
+        text-align:center; font-weight:bold; font-size:0.78em; line-height:1.25;
+        padding:0.4em 0.3em;">Direct<br>Sales</div>
+        <div style="flex:1; background:var(--gold-soft); border:2px solid var(--gold);
+        border-top:0.28em solid var(--gold); min-height:4.6em; display:grid; place-items:center;
+        text-align:center; font-weight:bold; font-size:0.78em; line-height:1.25;
+        padding:0.4em 0.3em;">Referral<br>Systems</div>
+        <div style="flex:1; background:var(--gold-soft); border:2px solid var(--gold);
+        border-top:0.28em solid var(--gold); min-height:4.6em; display:grid; place-items:center;
+        text-align:center; font-weight:bold; font-size:0.78em; line-height:1.25;
+        padding:0.4em 0.3em;">Partnering</div>
+        <div style="flex:1; background:var(--gold-soft); border:2px solid var(--gold);
+        border-top:0.28em solid var(--gold); min-height:4.6em; display:grid; place-items:center;
+        text-align:center; font-weight:bold; font-size:0.78em; line-height:1.25;
+        padding:0.4em 0.3em;">Endorsed<br>Mailings</div>
+        <div style="flex:1; background:var(--gold-soft); border:2px solid var(--gold);
+        border-top:0.28em solid var(--gold); min-height:4.6em; display:grid; place-items:center;
+        text-align:center; font-weight:bold; font-size:0.78em; line-height:1.25;
+        padding:0.4em 0.3em;">Digital<br>Channels</div>
+        <div style="flex:1; background:var(--gold-soft); border:2px dashed var(--gold-deep);
+        min-height:4.6em; display:grid; place-items:center; text-align:center;
+        font-weight:bold; font-size:0.78em; line-height:1.25; padding:0.4em 0.3em;
+        color:var(--gold-deep);">Your next<br>pillar</div>
+      </div>
+    </div>
+    <p class="sub" style="text-align:center; margin:0.7em auto 0; font-weight:bold;">All it
+    takes is <span class="caps">one big idea</span>. Which one will you pick?</p>
+""" + foot("Power Parthenon &mdash; build one pillar per build-slide, in sequence"),
+    ),
+    dict(
+        id="13-show-of-hands",
+        group="Diagram Slides",
+        name="Show of hands (facilitation)",
+        subtitle="Audience-interaction layout — questions plus a stage direction for Jay",
+        slide_class="slide--band",
+        body="""
+    <div class="band"><span class="band-title">Power Parthenon</span>
+    <span class="band-tag">Working Session</span></div>
+    <p class="kicker">Show of hands</p>
+    <ul class="bullets">
+      <li>How many of you grow mostly by <b>word-of-mouth referrals?</b></li>
+      <li>How many have <b>one</b> primary source of new clients?</li>
+      <li>What would a <b>second pillar</b> be worth to you this&nbsp;year?</li>
+    </ul>
+    <p class="presenter-note">Presenter note &mdash; pause here. Jay comments, then:
+    &ldquo;Yell out more!&rdquo; This line is hidden on printed handouts.</p>
+""" + foot(""),
+    ),
+    dict(
+        id="14-photo-pair",
+        group="Diagram Slides",
+        name="Photo pair (before / after)",
+        subtitle="Wordless metaphor slide — two composed images, sourced, never text-over-image",
+        slide_class="",
+        body="""
+    <h1 class="headline" style="font-size:1.75em;">The same business,
+    rebuilt on many&nbsp;pillars.</h1>
+    <div style="flex:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr auto;
+    gap:0.35em 0.8em; margin-top:0.3em; min-height:0;">
+      <div style="background:repeating-linear-gradient(45deg, var(--gold-soft),
+      var(--gold-soft) 12px, #EDE2C4 12px, #EDE2C4 24px); border:2px dashed var(--rule);
+      display:grid; place-items:center; min-height:0;">
+        <span style="font-size:0.85em; color:var(--gold-deep); font-weight:bold; max-width:75%;
+        text-align:center; background:var(--paper); padding:0.4em 0.9em;
+        border:1px dashed var(--gold);">IMAGE &mdash; the business today</span>
+      </div>
+      <div style="background:repeating-linear-gradient(45deg, var(--gold-soft),
+      var(--gold-soft) 12px, #EDE2C4 12px, #EDE2C4 24px); border:2px dashed var(--gold);
+      display:grid; place-items:center; min-height:0;">
+        <span style="font-size:0.85em; color:var(--gold-deep); font-weight:bold; max-width:75%;
+        text-align:center; background:var(--paper); padding:0.4em 0.9em;
+        border:1px dashed var(--gold);">IMAGE &mdash; rebuilt on many pillars</span>
+      </div>
+      <p style="font-size:0.72em; color:var(--muted);">One pillar &middot; linear growth</p>
+      <p style="font-size:0.72em; color:var(--muted);">Power Parthenon &middot; geometric growth</p>
+    </div>
+""" + foot('<span class="src">Replace both frames with composed photography &mdash; credit each photo here</span>'),
+    ),
+    # ------------------------------------------------------------ close ----
+    dict(
+        id="15-next-action",
+        group="Close Slides",
+        name="Next action (the last-slide law)",
+        subtitle="The final content slide makes the next move obvious — one action, one deadline",
+        slide_class="",
+        body="""
+    <p class="kicker">Your move</p>
+    <h1 class="display" style="max-width:14em; font-size:2.5em;">Pick the
+    <span style="color:var(--gold-deep);">one pillar</span> you will add this quarter.</h1>
+    <div class="gold-rule" style="margin:0.55em 0 0.7em;"></div>
+    <ul class="bullets">
+      <li>Name it before you leave the room today.</li>
+      <li>Give it an owner and a 90-day first result.</li>
+      <li>Bring the result to the next session &mdash; we build pillar two from&nbsp;it.</li>
+    </ul>
+""" + foot("Next action"),
+    ),
+    dict(
+        id="16-thank-you",
+        group="Close Slides",
+        name="Thank you (bookend close)",
+        subtitle="Mirrors the title slide — the deck ends where it began, one degree warmer",
+        slide_class="slide--ink",
+        body="""
+    <p class="kicker">Thank you</p>
+    <h1 class="titan">Three Ways to Grow<br>Any Business</h1>
+    <div class="gold-rule"></div>
+    <p class="sub">Everything shared today makes success probable &mdash;
+    <b>when</b> you apply&nbsp;it.</p>
+    <div class="foot"><span>Jay Abraham &mdash; The Abraham Group</span>
+    <span>abraham.com</span></div>
+""",
+    ),
+]
+
+# ---------------------------------------------------------------------------
+# Foundations cards (not slides — reference cards for the Design System pane)
+# ---------------------------------------------------------------------------
+
+DOC_CSS = """
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background: var(--paper); color: var(--ink); font-family: Georgia, 'Times New Roman', serif;
+  padding: 40px; line-height: 1.5; max-width: 1080px; margin: 0 auto; }
+h1 { font-size: 34px; margin-bottom: 6px; letter-spacing: -0.01em; }
+.lede { color: var(--ink-soft); font-size: 17px; margin-bottom: 26px; max-width: 70ch; }
+h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--gold-deep);
+  margin: 26px 0 12px; }
+table { border-collapse: collapse; width: 100%; }
+.two-col { columns: 2; column-gap: 44px; }
+.two-col li { break-inside: avoid; }
+@media (max-width: 760px) { .two-col { columns: 1; } }
+"""
+
+FOUNDATIONS = [
+    dict(
+        id="00-colors",
+        group="Foundations",
+        name="Color — three families",
+        subtitle="Paper · ink · gold. Color is emphasis, never decoration.",
+        body="""
+  <h1>Three color families. Never more.</h1>
+  <p class="lede">Ink on paper for everything that carries meaning. Gold for structure and
+  emphasis. Dark surfaces are earned &mdash; title, divider, quote &mdash; and every dark
+  surface converts to light paper in print mode.</p>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px;">
+    <div><div style="height:86px; background:#FAF8F3; border:1px solid #DCD3BE;"></div>
+      <b>paper</b> #FAF8F3<br><span style="color:#6B6355; font-size:14px;">default ground</span></div>
+    <div><div style="height:86px; background:#1A1814;"></div>
+      <b>ink</b> #1A1814<br><span style="color:#6B6355; font-size:14px;">all body text &middot; bands</span></div>
+    <div><div style="height:86px; background:#C8901C;"></div>
+      <b>gold</b> #C8901C<br><span style="color:#6B6355; font-size:14px;">dividers &middot; bullets &middot; rules</span></div>
+    <div><div style="height:86px; background:#8A6410;"></div>
+      <b>gold-deep</b> #8A6410<br><span style="color:#6B6355; font-size:14px;">kickers &middot; text-safe gold</span></div>
+    <div><div style="height:86px; background:#F3E9CE; border:1px solid #DCD3BE;"></div>
+      <b>gold-soft</b> #F3E9CE<br><span style="color:#6B6355; font-size:14px;">panels &middot; diagram fills</span></div>
+    <div><div style="height:86px; background:#6B6355;"></div>
+      <b>muted</b> #6B6355<br><span style="color:#6B6355; font-size:14px;">footers only &mdash; never body</span></div>
+  </div>
+  <h2>Contrast law</h2>
+  <p style="max-width:70ch;">Dark ink on light paper, or the full reverse &mdash; no mid-tones for
+  meaning-bearing text. Verified pairs: ink on paper &middot; paper on ink &middot; ink on gold
+  &middot; gold-deep on paper (kickers and large bold accents only) &middot; gold on ink
+  (band tags and dark-slide accents &mdash; measured &asymp;6:1).</p>
+""",
+    ),
+    dict(
+        id="00-type",
+        group="Foundations",
+        name="Type scale — Georgia, Ogilvy-sized",
+        subtitle="One serif. Sizes in Google Slides pt. Start large and crop to fit.",
+        body="""
+  <h1 style="font-size:56px;">Big type is the argument.</h1>
+  <p class="lede">Georgia everywhere &mdash; it ships with Google Slides, PowerPoint, and every
+  browser. The floor exists so an 86-year-old reads every word from eight feet away. Never
+  start small and work up &mdash; start large and crop to fit.</p>
+  <h2>The scale &mdash; slide sizes in points</h2>
+  <table>
+    <tr><td style="padding:10px 14px 10px 0; border-bottom:1px solid #DCD3BE;">
+      <span style="font-size:56px; font-weight:bold; line-height:1;">Titan &middot; 60&ndash;63pt</span></td>
+      <td style="border-bottom:1px solid #DCD3BE; color:#6B6355;">title slide only</td></tr>
+    <tr><td style="padding:10px 14px 10px 0; border-bottom:1px solid #DCD3BE;">
+      <span style="font-size:48px; font-weight:bold; line-height:1;">Display &middot; 52&ndash;54pt</span></td>
+      <td style="border-bottom:1px solid #DCD3BE; color:#6B6355;">section dividers &middot; big claims</td></tr>
+    <tr><td style="padding:10px 14px 10px 0; border-bottom:1px solid #DCD3BE;">
+      <span style="font-size:36px; font-weight:bold; line-height:1.1;">Headline &middot; 40pt</span></td>
+      <td style="border-bottom:1px solid #DCD3BE; color:#6B6355;">every content slide &mdash; written as a conclusion</td></tr>
+    <tr><td style="padding:10px 14px 10px 0; border-bottom:1px solid #DCD3BE;">
+      <span style="font-size:25px; line-height:1.3;">Body &amp; bullets &middot; 24pt</span></td>
+      <td style="border-bottom:1px solid #DCD3BE; color:#6B6355;">hard floor 18pt &mdash; below that, it does not ship</td></tr>
+    <tr><td style="padding:10px 14px 10px 0; border-bottom:1px solid #DCD3BE;">
+      <span style="font-size:20px; line-height:1.35;">Support &middot; 20pt</span></td>
+      <td style="border-bottom:1px solid #DCD3BE; color:#6B6355;">subtitles &middot; evidence lines</td></tr>
+    <tr><td style="padding:10px 14px 10px 0;">
+      <span style="font-size:14px; text-transform:uppercase; letter-spacing:0.16em; font-weight:bold;
+      color:#8A6410;">Kicker 13&ndash;14pt &middot; footer 13pt</span></td>
+      <td style="color:#6B6355;">chrome floor &mdash; nothing on a slide is ever smaller</td></tr>
+  </table>
+  <h2>Emphasis &mdash; one channel</h2>
+  <p style="max-width:62ch;"><b>Bold ink</b> is the only in-sentence emphasis. ALL CAPS is
+  reserved for one to three load-bearing pivot words per slide (<b>ONLY</b> three ways &middot;
+  <b>FOR LIFE</b>). Never stack caps + italic + underline + color &mdash; that is the old
+  deck's failure mode.</p>
+""",
+    ),
+    dict(
+        id="00-rules",
+        group="Foundations",
+        name="The readability law",
+        subtitle="The gate every slide passes before it ships — from COOK.md + meliorism2 lessons",
+        body="""
+  <h1>Readable by an 86-year-old, from eight feet away.</h1>
+  <p class="lede">Every rule below came from a named failure in a real deck or a real site.
+  The gate is the floor &mdash; content and imagery still get their creative pass on top.</p>
+  <h2>The gate</h2>
+  <ul class="two-col" style="list-style:none; font-size:17px;">
+    <li style="margin:9px 0; padding-left:22px; position:relative;"><span style="position:absolute; left:0; color:#C8901C;">&#9679;</span>
+      One idea per slide &mdash; no exceptions. If it needs two ideas, it is two slides.</li>
+    <li style="margin:9px 0; padding-left:22px; position:relative;"><span style="position:absolute; left:0; color:#C8901C;">&#9679;</span>
+      Headers are conclusions, not topics &mdash; &ldquo;Preeminence outsells the market,&rdquo; never &ldquo;Preeminence.&rdquo;</li>
+    <li style="margin:9px 0; padding-left:22px; position:relative;"><span style="position:absolute; left:0; color:#C8901C;">&#9679;</span>
+      Claim &rarr; evidence &rarr; implication &mdash; that is the slide structure.</li>
+    <li style="margin:9px 0; padding-left:22px; position:relative;"><span style="position:absolute; left:0; color:#C8901C;">&#9679;</span>
+      Six bullets maximum. Body &ge;18pt (24pt default). Claims &ge;24pt. Titles 48&ndash;72pt.</li>
+    <li style="margin:9px 0; padding-left:22px; position:relative;"><span style="position:absolute; left:0; color:#C8901C;">&#9679;</span>
+      Maximum contrast &mdash; ink on paper or full reverse. Mid-tone gray body text is forbidden.</li>
+    <li style="margin:9px 0; padding-left:22px; position:relative;"><span style="position:absolute; left:0; color:#C8901C;">&#9679;</span>
+      Text never sits on top of an image. Images are content &mdash; composed, credited, never wallpaper.</li>
+    <li style="margin:9px 0; padding-left:22px; position:relative;"><span style="position:absolute; left:0; color:#C8901C;">&#9679;</span>
+      Every figure is sourced on the slide, in the footer rail.</li>
+    <li style="margin:9px 0; padding-left:22px; position:relative;"><span style="position:absolute; left:0; color:#C8901C;">&#9679;</span>
+      The band header is a master element &mdash; identical wording across a section, never retyped.</li>
+    <li style="margin:9px 0; padding-left:22px; position:relative;"><span style="position:absolute; left:0; color:#C8901C;">&#9679;</span>
+      First slide states the stakes. Last slide makes the next action obvious. Every slide between earns its place.</li>
+    <li style="margin:9px 0; padding-left:22px; position:relative;"><span style="position:absolute; left:0; color:#C8901C;">&#9679;</span>
+      The 8-foot test before shipping: shrink the deck to thumbnails &mdash; any text that disappears, fails.</li>
+    <li style="margin:9px 0; padding-left:22px; position:relative;"><span style="position:absolute; left:0; color:#C8901C;">&#9679;</span>
+      Voice: clients, never customers &middot; bullets, never numbered lists &middot; verified Jay canon only &middot; one credibility figure set ($75B &middot; 10,000+ companies), never mixed eras.</li>
+  </ul>
+""",
+    ),
+]
+
+# ---------------------------------------------------------------------------
+# Renderers
+# ---------------------------------------------------------------------------
+
+def ds_card(group, name, subtitle):
+    return ('<!-- @dsCard group="%s" name="%s" subtitle="%s" -->'
+            % (group, name.replace('"', "'"), subtitle.replace('"', "'")))
+
+
+def render_slide_page(s):
+    title = re.sub(r"<[^>]+>", "", s["name"])
+    return f"""{ds_card(s['group'], title, s['subtitle'])}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jay Abraham deck &mdash; {title}</title>
+<style>
+{TOKENS_CSS}
+{SLIDE_CSS}
+</style>
+</head>
+<body>
+  <section class="slide {s['slide_class']}">
+{s['body']}
+  </section>
+</body>
+</html>
+"""
+
+
+def render_doc_page(d):
+    title = re.sub(r"<[^>]+>", "", d["name"])
+    return f"""{ds_card(d['group'], title, d['subtitle'])}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jay Abraham deck &mdash; {title}</title>
+<style>
+{TOKENS_CSS}
+{DOC_CSS}
+</style>
+</head>
+<body>
+{d['body']}
+</body>
+</html>
+"""
+
+
+DECK_ORDER = ["01-title", "05-big-claim", "08-big-number", "02-section-divider",
+              "03-header-bullets", "04-header-statement", "06-what-that-means",
+              "07-claim-evidence-implication", "09-exemplar-grid", "11-case-study",
+              "12-parthenon", "13-show-of-hands", "14-photo-pair", "10-quote",
+              "15-next-action", "16-thank-you"]
+
+DECK_NAV = """
+<div class="nav no-print" aria-hidden="false">
+  <button id="prev" aria-label="Previous slide">&larr;</button>
+  <span id="counter">1 / 1</span>
+  <button id="next" aria-label="Next slide">&rarr;</button>
+  <button id="printall" title="Print / save as PDF (converts dark slides to light paper)">Print</button>
+</div>
+<style>
+.nav { position: fixed; bottom: 18px; right: 22px; display: flex; gap: 10px; align-items: center;
+  font-family: Georgia, serif; color: #cfc6b4; font-size: 15px; z-index: 50; }
+.nav button { font: inherit; background: #38332A; color: #F3E9CE; border: 1px solid #57503F;
+  border-radius: 6px; padding: 7px 14px; cursor: pointer; min-width: 44px; min-height: 40px; }
+.nav button:hover { background: #57503F; }
+.nav button:focus-visible { outline: 2px solid #C8901C; outline-offset: 2px; }
+@media screen { body.deck .slide { display: none; } body.deck .slide.active { display: flex; } }
+@media print { body.deck .slide { display: flex !important; } }
+</style>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = 0, counter = document.getElementById('counter');
+  document.body.classList.add('deck');
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+  }
+  document.getElementById('prev').onclick = function () { show(i - 1); };
+  document.getElementById('next').onclick = function () { show(i + 1); };
+  document.getElementById('printall').onclick = function () { window.print(); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { show(i + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { show(i - 1); e.preventDefault(); }
+  });
+  show(0);
+})();
+</script>
+"""
+
+
+def render_deck():
+    by_id = {s["id"]: s for s in SLIDES}
+    sections = []
+    total = len(DECK_ORDER)
+    for n, sid in enumerate(DECK_ORDER, start=1):
+        s = by_id[sid]
+        body = s["body"].replace("Slide N of NN", f"Slide {n} of {total}")
+        body = re.sub(r"Slide \d+ of \d+", f"Slide {n} of {total}", body)
+        sections.append(f'  <section class="slide {s["slide_class"]}">\n{body}\n  </section>')
+    joined = "\n\n".join(sections)
+    return f"""<!-- @dsCard group="Deck Starter" name="Deck starter (all slides)" subtitle="Copy this file to start any Jay deck - arrows to present, Print for handouts" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jay Abraham &mdash; Deck Starter</title>
+<style>
+{TOKENS_CSS}
+{SLIDE_CSS}
+/* JS-off fallback: all slides render as a vertical linear stack */
+body {{ display: block; }}
+.slide {{ margin: 2.5vmin auto; }}
+</style>
+</head>
+<body>
+{joined}
+{DECK_NAV}
+</body>
+</html>
+"""
+
+
+def main():
+    os.makedirs(PREVIEW, exist_ok=True)
+    written = []
+    for d in FOUNDATIONS:
+        path = os.path.join(PREVIEW, d["id"] + ".html")
+        with open(path, "w") as f:
+            f.write(render_doc_page(d))
+        written.append(path)
+    for s in SLIDES:
+        path = os.path.join(PREVIEW, s["id"] + ".html")
+        with open(path, "w") as f:
+            f.write(render_slide_page(s))
+        written.append(path)
+    deck_path = os.path.join(OUT, "deck-starter.html")
+    with open(deck_path, "w") as f:
+        f.write(render_deck())
+    written.append(deck_path)
+    for p in written:
+        print("wrote", os.path.relpath(p, OUT))
+
+
+if __name__ == "__main__":
+    main()

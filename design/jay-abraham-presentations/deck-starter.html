@@ -1,0 +1,516 @@
+<!-- @dsCard group="Deck Starter" name="Deck starter (all slides)" subtitle="Copy this file to start any Jay deck - arrows to present, Print for handouts" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jay Abraham &mdash; Deck Starter</title>
+<style>
+
+:root {
+  --paper: #FAF8F3;       /* warm paper — the default ground */
+  --white: #FFFFFF;
+  --ink: #1A1814;         /* near-black warm ink — Abraham band black */
+  --ink-soft: #3D3830;    /* secondary ink for support copy */
+  --muted: #6B6355;       /* footers + chrome only, never body */
+  --gold: #C8901C;        /* Abraham Group amber — bands, dividers, bullets */
+  --gold-deep: #8A6410;   /* text-safe gold — kickers, small accents */
+  --gold-soft: #F3E9CE;   /* gold tint — panels, table stripes */
+  --rule: #DCD3BE;        /* hairline rules on paper */
+  --stage: #211E18;       /* display-mode backdrop behind the slide */
+}
+
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--stage);
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2vmin;
+}
+.slide {
+  position: relative;
+  width: min(96vw, 1280px);
+  aspect-ratio: 16 / 9;
+  font-size: min(2.5vw, 32px);   /* 32px root at full width = 18pt print scale */
+  background: var(--paper);
+  color: var(--ink);
+  padding: 4.2% 5.5%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 14px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* --- persistent section band (the orbit anchor) ------------------------- */
+.slide--band { padding-top: 9.5%; }
+.band {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: var(--ink);
+  color: var(--white);
+  border-bottom: 0.22em solid var(--gold);
+  padding: 0.55em 5.5% 0.5em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+}
+.band .band-title {
+  font-size: 0.8em;                 /* ~22pt — matches Jay's band headers */
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+.band .band-tag {
+  font-size: 0.72em;                /* 13pt chrome floor — nothing smaller, ever */
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* --- type roles ---------------------------------------------------------- */
+.kicker {
+  font-size: 0.75em;                /* 24px / 13.5pt — floor-safe */
+  font-weight: bold;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 0.6em;
+}
+.headline {
+  font-size: 2.25em;                /* 72px / ~40pt — the conclusion, not the topic */
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  font-weight: bold;
+  margin: 0 0 0.35em;
+  max-width: 15em;
+}
+.slide--band .headline {
+  font-size: 2em;                   /* 64px / 36pt — leaves room for the band + bullets */
+  max-width: 17em;
+}
+.headline .gold { color: var(--gold-deep); }
+.display {
+  font-size: 3em;                   /* 96px / 54pt — divider scale */
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  font-weight: bold;
+}
+.titan {
+  font-size: 3.5em;                 /* 112px / ~63pt — title-slide scale */
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  font-weight: bold;
+}
+.sub {
+  font-size: 1.125em;               /* 36px / ~20pt */
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 26em;
+}
+.body-xl {
+  font-size: 1.5em;                 /* 48px / 27pt — single-statement scale */
+  line-height: 1.4;
+  max-width: 18em;
+}
+.bullets { list-style: none; margin-top: 0.2em; }
+.bullets li {
+  font-size: 1.375em;               /* 44px / ~24.75pt — bullet body */
+  line-height: 1.35;
+  margin: 0.34em 0;
+  padding-left: 1.05em;
+  position: relative;
+  max-width: 22em;
+}
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.46em;
+  width: 0.38em; height: 0.38em;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.bullets b { font-weight: bold; }
+.caps { text-transform: uppercase; letter-spacing: 0.02em; }
+
+/* --- footer rail (every content slide carries it) ------------------------ */
+.foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2em;
+  font-size: 0.72em;                /* 23px / 13pt — chrome floor */
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 0.55em;
+}
+.foot .src { font-style: italic; }
+.presenter-note {
+  font-size: 0.8em;
+  font-style: italic;
+  color: var(--muted);
+  border-top: 1px dashed var(--rule);
+  padding-top: 0.5em;
+  margin-top: 0.7em;
+  max-width: 30em;
+}
+
+/* --- dark + gold surfaces (earned darkness: title, divider, quote) ------- */
+.slide--ink { background: var(--ink); color: var(--paper); }
+.slide--ink .sub { color: var(--gold-soft); }
+.slide--ink .foot { color: var(--gold-soft); border-top-color: #3A362E; opacity: 0.85; }
+.slide--ink .kicker { color: var(--gold); }
+.slide--gold { background: var(--gold); color: var(--ink); }
+.slide--gold .kicker { color: var(--ink); opacity: 0.82; }
+.slide--gold .foot { color: var(--ink); border-top-color: rgba(26, 24, 20, 0.5); opacity: 0.9; }
+.gold-rule {
+  width: 3.4em; height: 0.22em;
+  background: var(--gold);
+  margin: 0.8em 0 1em;
+}
+.slide--gold .gold-rule { background: var(--ink); }
+
+/* --- print mode: every surface converts to light paper ------------------- */
+@page { size: letter landscape; margin: 0.45in; }
+@media print {
+  body { background: #fff; display: block; padding: 0; }
+  .slide {
+    width: 10in;
+    height: 5.625in;
+    aspect-ratio: auto;
+    font-size: 18pt;
+    box-shadow: none;
+    border-radius: 0;
+    break-after: page;
+    page-break-after: always;
+    margin: 0 auto;
+    border: 1px solid var(--rule);
+  }
+  .slide--ink, .slide--gold { background: var(--paper); color: var(--ink); }
+  .slide--ink .sub, .slide--gold .sub { color: var(--ink-soft); }
+  .slide--ink .foot, .slide--gold .foot { color: var(--muted); border-top-color: var(--rule); opacity: 1; }
+  .slide--ink .kicker, .slide--gold .kicker { color: var(--gold-deep); opacity: 1; }
+  .slide--gold .gold-rule, .gold-rule { background: var(--gold); }
+  .band { background: transparent; color: var(--ink); border-bottom: 3pt solid var(--gold); }
+  .band .band-tag { color: var(--gold-deep); }
+  .roof { background: transparent !important; color: var(--ink) !important; border: 2pt solid var(--ink); }
+  .presenter-note { display: none; }
+  .no-print { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* JS-off fallback: all slides render as a vertical linear stack */
+body { display: block; }
+.slide { margin: 2.5vmin auto; }
+</style>
+</head>
+<body>
+  <section class="slide slide--ink">
+
+    <p class="kicker">The Abraham Group &middot; Private Briefing</p>
+    <h1 class="titan">Three Ways to Grow<br>Any Business</h1>
+    <div class="gold-rule"></div>
+    <p class="sub">Advanced lessons in exponential thinking &mdash; the strategic lens
+    behind $75B in revenue breakthroughs across 10,000+&nbsp;companies.</p>
+    <div class="foot"><span>Jay Abraham &mdash; The $75 Billion Advisor of Advisors</span>
+    <span>abraham.com</span></div>
+
+  </section>
+
+  <section class="slide ">
+
+    <p class="kicker">The premise</p>
+    <h1 class="display" style="max-width:12em;">There are only
+    <span style="color:var(--gold-deep);">three ways</span> to grow any business.<br>
+    Any&nbsp;business.</h1>
+    <div class="gold-rule"></div>
+    <p class="sub">Do any one and you grow linearly. Combine them and you grow
+    exponentially.</p>
+<div class="foot"><span>Three Ways to Grow</span><span>The Abraham Group &middot; Slide 2 of 16</span></div>
+  </section>
+
+  <section class="slide ">
+
+    <p class="kicker">The record</p>
+    <p style="font-size:5em; font-weight:bold; line-height:1; letter-spacing:-0.02em;
+    color:var(--gold-deep);">$75B</p>
+    <p class="body-xl" style="margin-top:0.25em;"><b>Documented revenue breakthroughs</b>
+    across 10,000+ companies in 1,000+ industries &mdash; over four decades.</p>
+<div class="foot"><span><span class="src">Source: abraham.com</span></span><span>The Abraham Group &middot; Slide 3 of 16</span></div>
+  </section>
+
+  <section class="slide slide--gold">
+
+    <p class="kicker">Section Three</p>
+    <h1 class="display">The Power Parthenon<br>of Geometric Growth</h1>
+    <div class="gold-rule"></div>
+    <p class="sub" style="color:inherit; opacity:.85; font-weight:bold;">From one
+    pillar of revenue to many &mdash; each one its own profit center.</p>
+    <div class="foot"><span>Power Parthenon</span><span>The Abraham Group</span></div>
+
+  </section>
+
+  <section class="slide slide--band">
+
+    <div class="band"><span class="band-title">The Strategy of Preeminence</span>
+    <span class="band-tag">Advanced Strategy</span></div>
+    <h1 class="headline">Your clients trust you to act in their
+    best&nbsp;interest.</h1>
+    <ul class="bullets">
+      <li><b>Fall in love with your clients</b> &mdash; not your product.</li>
+      <li>A client is a person <b>under your protection.</b></li>
+      <li>Say what they <b>need</b> to hear &mdash; not what they want.</li>
+      <li>The advisor compounds. The vendor erodes.</li>
+    </ul>
+<div class="foot"><span></span><span>The Abraham Group &middot; Slide 5 of 16</span></div>
+  </section>
+
+  <section class="slide slide--band">
+
+    <div class="band"><span class="band-title">The Strategy of Preeminence</span>
+    <span class="band-tag">Advanced Strategy</span></div>
+    <p class="kicker">The position, chosen</p>
+    <p class="body-xl">You are seen as the <b>only viable choice</b> &mdash; the most
+    trusted advisor &mdash; <b class="caps">for life</b> &mdash; in whatever category
+    and price point you&nbsp;serve.</p>
+<div class="foot"><span></span><span>The Abraham Group &middot; Slide 6 of 16</span></div>
+  </section>
+
+  <section class="slide slide--band">
+
+    <div class="band"><span class="band-title">The Strategy of Preeminence</span>
+    <span class="band-tag">Advanced Strategy</span></div>
+    <p class="kicker">What that means</p>
+    <p class="body-xl">Not just you and your team knowing you're the best &mdash;
+    but your <b>market and clients</b> knowing it so compellingly that
+    <b>there's no&nbsp;contest.</b></p>
+<div class="foot"><span></span><span>The Abraham Group &middot; Slide 7 of 16</span></div>
+  </section>
+
+  <section class="slide slide--band">
+
+    <div class="band"><span class="band-title">The Strategy of Preeminence</span>
+    <span class="band-tag">Advanced Strategy</span></div>
+    <div style="display:flex; flex-direction:column; gap:0.55em; margin-top:0.2em;">
+      <div>
+        <p class="kicker" style="margin-bottom:0.15em;">The claim</p>
+        <p style="font-size:1.5em; font-weight:bold; line-height:1.25;">Preeminence outsells the market.</p>
+      </div>
+      <div>
+        <p class="kicker" style="margin-bottom:0.15em;">The evidence</p>
+        <p style="font-size:1.125em; line-height:1.4; color:var(--ink-soft); max-width:26em;">One
+        practitioner outsold their closest competition by <b>40%</b> with margins
+        <b>35% higher</b> &mdash; in the same market, at the same prices.</p>
+      </div>
+      <div>
+        <p class="kicker" style="margin-bottom:0.15em;">The implication</p>
+        <p style="font-size:1.125em; line-height:1.4; max-width:26em;">The most profitable position
+        in your market has <b>nothing to do with price.</b></p>
+      </div>
+    </div>
+<div class="foot"><span>Source: abraham.com &mdash; Strategy of Preeminence</span><span>The Abraham Group &middot; Slide 8 of 16</span></div>
+  </section>
+
+  <section class="slide slide--band">
+
+    <div class="band"><span class="band-title">The Strategy of Preeminence</span>
+    <span class="band-tag">Advanced Strategy</span></div>
+    <h1 class="headline" style="font-size:1.75em;">Preeminence is being seen as
+    the <span class="caps">only</span> viable&nbsp;choice.</h1>
+    <div style="display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between;
+    gap:0.4em 1em; font-size:0.95em; line-height:1.4; margin:0.35em 0 0.55em; font-weight:bold;">
+      <span>Apple</span><span>Amazon</span><span>The Ritz-Carlton</span><span>Netflix</span>
+      <span>FedEx</span><span>Disney</span><span>Costco</span><span>American Express</span>
+      <span>Toyota</span><span>Nordstrom</span><span>Marriott</span><span>JetBlue</span>
+      <span>Salesforce</span><span>Microsoft</span><span>Four Seasons</span><span>Patagonia</span>
+    </div>
+    <p class="sub" style="font-weight:bold;">The preeminent leaders in <span class="caps">their</span> fields.</p>
+<div class="foot"><span></span><span>The Abraham Group &middot; Slide 9 of 16</span></div>
+  </section>
+
+  <section class="slide slide--band">
+
+    <div class="band"><span class="band-title">The Cost of Standing Still</span>
+    <span class="band-tag">Evidence</span></div>
+    <h1 class="headline" style="font-size:1.75em;">Companies that failed to grow
+    paid with the company&nbsp;itself.</h1>
+    <div style="display:flex; flex-direction:column; gap:0.7em; margin-top:0.3em;">
+      <p style="font-size:1.25em; line-height:1.45; max-width:24em;"><b>Eastman Kodak</b>
+      &mdash; <span style="color:var(--gold-deep); font-weight:bold;">Failure:</span>
+      reluctance to move from film to digital &mdash; a market it invented.</p>
+      <p style="font-size:1.25em; line-height:1.45; max-width:24em;"><b>Blockbuster</b>
+      &mdash; <span style="color:var(--gold-deep); font-weight:bold;">Failure:</span>
+      dismissed the subscription model while its clients walked to it.</p>
+    </div>
+<div class="foot"><span><span class="src">Sources: Kodak Ch.&thinsp;11 filing, 2012 &middot; Blockbuster Ch.&thinsp;11 filing, 2010</span></span><span>The Abraham Group &middot; Slide 10 of 16</span></div>
+  </section>
+
+  <section class="slide ">
+
+    <p class="kicker">The Power Parthenon</p>
+    <h1 class="headline" style="font-size:1.6em;">One pillar is a diving board.
+    Many pillars hold a roof.</h1>
+    <div style="display:flex; flex-direction:column; max-width:88%;
+    margin:0.55em auto 0; width:100%;">
+      <div class="roof" style="background:var(--ink); color:var(--paper); text-align:center;
+      font-weight:bold; font-size:0.95em; padding:0.45em 0; letter-spacing:0.06em;">REVENUE</div>
+      <div style="display:flex; gap:0.55em; justify-content:center; margin-top:0.28em;">
+        <div style="flex:1; background:var(--gold-soft); border:2px solid var(--gold);
+        border-top:0.28em solid var(--gold); min-height:4.6em; display:grid; place-items:center;
+        text-align:center; font-weight:bold; font-size:0.78em; line-height:1.25;
+        padding:0.4em 0.3em;">Direct<br>Sales</div>
+        <div style="flex:1; background:var(--gold-soft); border:2px solid var(--gold);
+        border-top:0.28em solid var(--gold); min-height:4.6em; display:grid; place-items:center;
+        text-align:center; font-weight:bold; font-size:0.78em; line-height:1.25;
+        padding:0.4em 0.3em;">Referral<br>Systems</div>
+        <div style="flex:1; background:var(--gold-soft); border:2px solid var(--gold);
+        border-top:0.28em solid var(--gold); min-height:4.6em; display:grid; place-items:center;
+        text-align:center; font-weight:bold; font-size:0.78em; line-height:1.25;
+        padding:0.4em 0.3em;">Partnering</div>
+        <div style="flex:1; background:var(--gold-soft); border:2px solid var(--gold);
+        border-top:0.28em solid var(--gold); min-height:4.6em; display:grid; place-items:center;
+        text-align:center; font-weight:bold; font-size:0.78em; line-height:1.25;
+        padding:0.4em 0.3em;">Endorsed<br>Mailings</div>
+        <div style="flex:1; background:var(--gold-soft); border:2px solid var(--gold);
+        border-top:0.28em solid var(--gold); min-height:4.6em; display:grid; place-items:center;
+        text-align:center; font-weight:bold; font-size:0.78em; line-height:1.25;
+        padding:0.4em 0.3em;">Digital<br>Channels</div>
+        <div style="flex:1; background:var(--gold-soft); border:2px dashed var(--gold-deep);
+        min-height:4.6em; display:grid; place-items:center; text-align:center;
+        font-weight:bold; font-size:0.78em; line-height:1.25; padding:0.4em 0.3em;
+        color:var(--gold-deep);">Your next<br>pillar</div>
+      </div>
+    </div>
+    <p class="sub" style="text-align:center; margin:0.7em auto 0; font-weight:bold;">All it
+    takes is <span class="caps">one big idea</span>. Which one will you pick?</p>
+<div class="foot"><span>Power Parthenon &mdash; build one pillar per build-slide, in sequence</span><span>The Abraham Group &middot; Slide 11 of 16</span></div>
+  </section>
+
+  <section class="slide slide--band">
+
+    <div class="band"><span class="band-title">Power Parthenon</span>
+    <span class="band-tag">Working Session</span></div>
+    <p class="kicker">Show of hands</p>
+    <ul class="bullets">
+      <li>How many of you grow mostly by <b>word-of-mouth referrals?</b></li>
+      <li>How many have <b>one</b> primary source of new clients?</li>
+      <li>What would a <b>second pillar</b> be worth to you this&nbsp;year?</li>
+    </ul>
+    <p class="presenter-note">Presenter note &mdash; pause here. Jay comments, then:
+    &ldquo;Yell out more!&rdquo; This line is hidden on printed handouts.</p>
+<div class="foot"><span></span><span>The Abraham Group &middot; Slide 12 of 16</span></div>
+  </section>
+
+  <section class="slide ">
+
+    <h1 class="headline" style="font-size:1.75em;">The same business,
+    rebuilt on many&nbsp;pillars.</h1>
+    <div style="flex:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr auto;
+    gap:0.35em 0.8em; margin-top:0.3em; min-height:0;">
+      <div style="background:repeating-linear-gradient(45deg, var(--gold-soft),
+      var(--gold-soft) 12px, #EDE2C4 12px, #EDE2C4 24px); border:2px dashed var(--rule);
+      display:grid; place-items:center; min-height:0;">
+        <span style="font-size:0.85em; color:var(--gold-deep); font-weight:bold; max-width:75%;
+        text-align:center; background:var(--paper); padding:0.4em 0.9em;
+        border:1px dashed var(--gold);">IMAGE &mdash; the business today</span>
+      </div>
+      <div style="background:repeating-linear-gradient(45deg, var(--gold-soft),
+      var(--gold-soft) 12px, #EDE2C4 12px, #EDE2C4 24px); border:2px dashed var(--gold);
+      display:grid; place-items:center; min-height:0;">
+        <span style="font-size:0.85em; color:var(--gold-deep); font-weight:bold; max-width:75%;
+        text-align:center; background:var(--paper); padding:0.4em 0.9em;
+        border:1px dashed var(--gold);">IMAGE &mdash; rebuilt on many pillars</span>
+      </div>
+      <p style="font-size:0.72em; color:var(--muted);">One pillar &middot; linear growth</p>
+      <p style="font-size:0.72em; color:var(--muted);">Power Parthenon &middot; geometric growth</p>
+    </div>
+<div class="foot"><span><span class="src">Replace both frames with composed photography &mdash; credit each photo here</span></span><span>The Abraham Group &middot; Slide 13 of 16</span></div>
+  </section>
+
+  <section class="slide slide--ink">
+
+    <div aria-hidden="true" style="position:absolute; top:-0.1em; left:3%; font-size:8em;
+    line-height:1; color:var(--gold); opacity:0.92; font-family:Georgia,serif;">&ldquo;</div>
+    <blockquote style="font-size:1.35em; line-height:1.42; font-style:italic;
+    margin:1.05em 0 0.3em 1.15em; max-width:20em; z-index:1;">Your goal in business is &mdash;
+    &amp; always should be &mdash; to gain absolute ethical advantage by making a bigger
+    difference &mdash; by adding more value, by caring far more about the people you
+    serve &mdash; your clients, team, and vendors.</blockquote>
+    <p style="font-size:1em; color:var(--gold); font-weight:bold; margin:0.4em 0 0 1.6em;">&mdash; Jay Abraham</p>
+    <div class="foot" style="z-index:1;"><span class="src">Source: Unstoppable Business Growth
+    Playbook &mdash; TRBMII Sept 2024, closing slide</span><span>The Abraham Group</span></div>
+
+  </section>
+
+  <section class="slide ">
+
+    <p class="kicker">Your move</p>
+    <h1 class="display" style="max-width:14em; font-size:2.5em;">Pick the
+    <span style="color:var(--gold-deep);">one pillar</span> you will add this quarter.</h1>
+    <div class="gold-rule" style="margin:0.55em 0 0.7em;"></div>
+    <ul class="bullets">
+      <li>Name it before you leave the room today.</li>
+      <li>Give it an owner and a 90-day first result.</li>
+      <li>Bring the result to the next session &mdash; we build pillar two from&nbsp;it.</li>
+    </ul>
+<div class="foot"><span>Next action</span><span>The Abraham Group &middot; Slide 15 of 16</span></div>
+  </section>
+
+  <section class="slide slide--ink">
+
+    <p class="kicker">Thank you</p>
+    <h1 class="titan">Three Ways to Grow<br>Any Business</h1>
+    <div class="gold-rule"></div>
+    <p class="sub">Everything shared today makes success probable &mdash;
+    <b>when</b> you apply&nbsp;it.</p>
+    <div class="foot"><span>Jay Abraham &mdash; The Abraham Group</span>
+    <span>abraham.com</span></div>
+
+  </section>
+
+<div class="nav no-print" aria-hidden="false">
+  <button id="prev" aria-label="Previous slide">&larr;</button>
+  <span id="counter">1 / 1</span>
+  <button id="next" aria-label="Next slide">&rarr;</button>
+  <button id="printall" title="Print / save as PDF (converts dark slides to light paper)">Print</button>
+</div>
+<style>
+.nav { position: fixed; bottom: 18px; right: 22px; display: flex; gap: 10px; align-items: center;
+  font-family: Georgia, serif; color: #cfc6b4; font-size: 15px; z-index: 50; }
+.nav button { font: inherit; background: #38332A; color: #F3E9CE; border: 1px solid #57503F;
+  border-radius: 6px; padding: 7px 14px; cursor: pointer; min-width: 44px; min-height: 40px; }
+.nav button:hover { background: #57503F; }
+.nav button:focus-visible { outline: 2px solid #C8901C; outline-offset: 2px; }
+@media screen { body.deck .slide { display: none; } body.deck .slide.active { display: flex; } }
+@media print { body.deck .slide { display: flex !important; } }
+</style>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = 0, counter = document.getElementById('counter');
+  document.body.classList.add('deck');
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+  }
+  document.getElementById('prev').onclick = function () { show(i - 1); };
+  document.getElementById('next').onclick = function () { show(i + 1); };
+  document.getElementById('printall').onclick = function () { window.print(); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { show(i + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { show(i - 1); e.preventDefault(); }
+  });
+  show(0);
+})();
+</script>
+
+</body>
+</html>
