@@ -1,0 +1,496 @@
+<!-- @dsCard group="Demo Deck" name="Five Strategies, Proven (strategy-proof grammar)" subtitle="Real documented cases, registry-enforced no repeats, start/sustain/weave moves" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Strategies, Proven &mdash; Jay Abraham strategy-proof demo</title>
+<style>
+
+:root {
+  --paper: #FAF8F3;       /* warm paper — the default ground */
+  --white: #FFFFFF;
+  --ink: #1A1814;         /* near-black warm ink — Abraham band black */
+  --ink-soft: #3D3830;    /* secondary ink for support copy */
+  --muted: #6B6355;       /* footers + chrome only, never body */
+  --gold: #C8901C;        /* Abraham Group amber — bands, dividers, bullets */
+  --gold-deep: #8A6410;   /* text-safe gold — kickers, small accents */
+  --gold-soft: #F3E9CE;   /* gold tint — panels, table stripes */
+  --rule: #DCD3BE;        /* hairline rules on paper */
+  --stage: #211E18;       /* display-mode backdrop behind the slide */
+}
+
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--stage);
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2vmin;
+}
+.slide {
+  position: relative;
+  width: min(96vw, 1280px);
+  aspect-ratio: 16 / 9;
+  font-size: min(2.5vw, 32px);   /* 32px root at full width = 18pt print scale */
+  background: var(--paper);
+  color: var(--ink);
+  padding: 4.2% 5.5%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 14px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* --- persistent section band (the orbit anchor) ------------------------- */
+.slide--band { padding-top: 9.5%; }
+.band {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: var(--ink);
+  color: var(--white);
+  border-bottom: 0.22em solid var(--gold);
+  padding: 0.55em 5.5% 0.5em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+}
+.band .band-title {
+  font-size: 0.8em;                 /* ~22pt — matches Jay's band headers */
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+.band .band-tag {
+  font-size: 0.72em;                /* 13pt chrome floor — nothing smaller, ever */
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* --- type roles ---------------------------------------------------------- */
+.kicker {
+  font-size: 0.75em;                /* 24px / 13.5pt — floor-safe */
+  font-weight: bold;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 0.6em;
+}
+.headline {
+  font-size: 2.25em;                /* 72px / ~40pt — the conclusion, not the topic */
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  font-weight: bold;
+  margin: 0 0 0.35em;
+  max-width: 15em;
+}
+.slide--band .headline {
+  font-size: 2em;                   /* 64px / 36pt — leaves room for the band + bullets */
+  max-width: 17em;
+}
+.headline .gold { color: var(--gold-deep); }
+.display {
+  font-size: 3em;                   /* 96px / 54pt — divider scale */
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  font-weight: bold;
+}
+.titan {
+  font-size: 3.5em;                 /* 112px / ~63pt — title-slide scale */
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  font-weight: bold;
+}
+.sub {
+  font-size: 1.125em;               /* 36px / ~20pt */
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 26em;
+}
+.body-xl {
+  font-size: 1.5em;                 /* 48px / 27pt — single-statement scale */
+  line-height: 1.4;
+  max-width: 18em;
+}
+.bullets { list-style: none; margin-top: 0.2em; }
+.bullets li {
+  font-size: 1.375em;               /* 44px / ~24.75pt — bullet body */
+  line-height: 1.35;
+  margin: 0.34em 0;
+  padding-left: 1.05em;
+  position: relative;
+  max-width: 22em;
+}
+.bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.46em;
+  width: 0.38em; height: 0.38em;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.bullets b { font-weight: bold; }
+.bullets--wide li { max-width: none; }
+.caps { text-transform: uppercase; letter-spacing: 0.02em; }
+
+/* --- footer rail (every content slide carries it) ------------------------ */
+.foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2em;
+  font-size: 0.72em;                /* 23px / 13pt — chrome floor */
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 0.55em;
+}
+.foot .src { font-style: italic; }
+.presenter-note {
+  font-size: 0.8em;
+  font-style: italic;
+  color: var(--muted);
+  border-top: 1px dashed var(--rule);
+  padding-top: 0.5em;
+  margin-top: 0.7em;
+  max-width: 30em;
+}
+
+/* --- dark + gold surfaces (earned darkness: title, divider, quote) ------- */
+.slide--ink { background: var(--ink); color: var(--paper); }
+.slide--ink .sub { color: var(--gold-soft); }
+.slide--ink .foot { color: var(--gold-soft); border-top-color: #3A362E; opacity: 0.85; }
+.slide--ink .kicker { color: var(--gold); }
+.slide--gold { background: var(--gold); color: var(--ink); }
+.slide--gold .kicker { color: var(--ink); opacity: 0.82; }
+.slide--gold .foot { color: var(--ink); border-top-color: rgba(26, 24, 20, 0.5); opacity: 0.9; }
+.gold-rule {
+  width: 3.4em; height: 0.22em;
+  background: var(--gold);
+  margin: 0.8em 0 1em;
+}
+.slide--gold .gold-rule { background: var(--ink); }
+
+/* --- print mode: every surface converts to light paper ------------------- */
+@page { size: letter landscape; margin: 0.45in; }
+@media print {
+  body { background: #fff; display: block; padding: 0; }
+  .slide {
+    width: 10in;
+    height: 5.625in;
+    aspect-ratio: auto;
+    font-size: 18pt;
+    box-shadow: none;
+    border-radius: 0;
+    break-after: page;
+    page-break-after: always;
+    margin: 0 auto;
+    border: none;          /* no frame on paper — Brian, 2026-07-12 */
+  }
+  .slide--ink, .slide--gold { background: var(--paper); color: var(--ink); }
+  .slide--ink .sub, .slide--gold .sub { color: var(--ink-soft); }
+  .slide--ink .foot, .slide--gold .foot { color: var(--muted); border-top-color: var(--rule); opacity: 1; }
+  .slide--ink .kicker, .slide--gold .kicker { color: var(--gold-deep); opacity: 1; }
+  .slide--gold .gold-rule, .gold-rule { background: var(--gold); }
+  .band { background: transparent; color: var(--ink); border-bottom: 3pt solid var(--gold); }
+  .band .band-tag { color: var(--gold-deep); }
+  .roof { background: transparent !important; color: var(--ink) !important; border: 2pt solid var(--ink); }
+  .presenter-note { display: none; }
+  .no-print { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* JS-off fallback: all slides render as a vertical linear stack */
+body { display: block; }
+.slide { margin: 2.5vmin auto; }
+</style>
+</head>
+<body>
+  <section class="slide slide--ink">
+
+    <p class="kicker">The Abraham Group &middot; Working Session</p>
+    <h1 class="titan">Five Strategies,<br>Proven</h1>
+    <div class="gold-rule"></div>
+    <p class="sub" style="font-size:1em;">Real businesses. Documented numbers. One case per strategy,
+    never repeated &mdash; and one move you can start before&nbsp;Monday.</p>
+    <div class="foot"><span>Jay Abraham &mdash; The $75 Billion Advisor of Advisors</span>
+    <span>abraham.com</span></div>
+
+  </section>
+
+  <section class="slide ">
+
+    <p class="kicker">How this session works</p>
+    <h1 class="headline">Before every proof, you will write down
+    a&nbsp;guess.</h1>
+    <ul class="bullets bullets--wide" style="font-size:0.9em;">
+      <li>The question comes <b>before</b> the number &mdash; write your guess.</li>
+      <li>The gap between guess and figure is where the learning lives.</li>
+      <li>Every strategy ends with <b>one move</b> &mdash; startable this week.</li>
+    </ul>
+<div class="foot"><span>Keep the card &mdash; it leaves the room with you</span><span>The Abraham Group &middot; Slide 2 of 19</span></div>
+  </section>
+
+  <section class="slide slide--band">
+<div class="band"><span class="band-title">&#8470;4 &middot; Preeminence</span><span class="band-tag">The Strategy</span></div>
+    <p class="kicker">The want, named</p>
+    <h1 class="headline">You are not a vendor. You are the most trusted
+    advisor your clients&nbsp;have.</h1>
+    <p class="sub" style="font-size:1em;">Tell them what they need to hear &mdash; even when it costs you
+    the sale. The position compounds; the pitch&nbsp;erodes.</p>
+    <p class="sub" style="font-size:1em; margin-top:0.5em; font-weight:bold; color:var(--gold-deep);">Write
+    your guess: what happens to a contractor who publishes the one price
+    everyone else&nbsp;hides?</p>
+<div class="foot"><span>&#8470;4 &middot; Preeminence</span><span>The Abraham Group &middot; Slide 3 of 19</span></div>
+  </section>
+
+  <section class="slide slide--band">
+<div class="band"><span class="band-title">&#8470;4 &middot; Preeminence</span><span class="band-tag">Proof &middot; River Pools & Spas</span></div>
+    <h1 class="headline" style="font-size:1.55em;">The pool builder who told buyers the
+    price everyone hid became the best-selling installer in&nbsp;America.</h1>
+    <p style="font-size:2.2em; font-weight:bold; color:var(--gold-deep); line-height:1.05;
+    margin:0.15em 0;">80%</p>
+    <p class="body-xl" style="font-size:1.05em; max-width:24em;">of prospects who read 30+ of his honest answers bought on the call.
+    One priced-question article alone brought <b>$2M+ in tracked sales</b>
+    to a 20-person Virginia contractor.</p>
+<div class="foot"><span><span class="src">Source: NYT 2013 &middot; They Ask, You Answer (Sheridan)<!-- registry: river-pools-answers --></span></span><span>The Abraham Group &middot; Slide 4 of 19</span></div>
+  </section>
+
+  <section class="slide slide--band">
+<div class="band"><span class="band-title">&#8470;4 &middot; Preeminence</span><span class="band-tag">Your Move</span></div>
+    <p class="kicker">Your move</p>
+    <ul class="bullets bullets--wide" style="font-size:0.9em;">
+      <li><b>Stupid easy to start:</b> this week, answer in writing the one question
+      prospects ask that your industry refuses to answer.</li>
+      <li><b>Silly not to sustain:</b> one honest answer per week is 52 trust assets
+      a year &mdash; each one sells while you sleep.</li>
+      <li><b>The geometry:</b> trust multiplies every transaction the other 96
+      strategies produce &mdash; &#8470;14 &middot; &#8470;33 &middot; &#8470;62 all compound through it.</li>
+    </ul>
+<div class="foot"><span>When a prospect asks my price this week, I will answer &mdash; fully</span><span>The Abraham Group &middot; Slide 5 of 19</span></div>
+  </section>
+
+  <section class="slide slide--band">
+<div class="band"><span class="band-title">&#8470;14 &middot; Your Life-Time Value</span><span class="band-tag">The Strategy</span></div>
+    <p class="kicker">The want, named</p>
+    <h1 class="headline">Until you know what a client is worth,
+    every decision is a&nbsp;guess.</h1>
+    <p class="sub" style="font-size:1em;">The first sale is not the business. It is the doorway to
+    the business.</p>
+    <p class="sub" style="font-size:1em; margin-top:0.5em; font-weight:bold; color:var(--gold-deep);">Write
+    your guess: what is one loyal client worth to a car dealership &mdash;
+    over a&nbsp;lifetime?</p>
+<div class="foot"><span>&#8470;14 &middot; Your Life-Time Value</span><span>The Abraham Group &middot; Slide 6 of 19</span></div>
+  </section>
+
+  <section class="slide slide--band">
+<div class="band"><span class="band-title">&#8470;14 &middot; Your Life-Time Value</span><span class="band-tag">Proof &middot; Sewell Cadillac, Dallas</span></div>
+    <h1 class="headline" style="font-size:1.55em;">A Dallas dealer priced one handshake
+    at $332,000 &mdash; and built a dynasty on not losing&nbsp;it.</h1>
+    <p style="font-size:2.2em; font-weight:bold; color:var(--gold-deep); line-height:1.05;
+    margin:0.15em 0;">$332,000</p>
+    <p class="body-xl" style="font-size:1.05em; max-width:24em;">One loyal client: ~10 cars plus parts and service over a lifetime.
+    Loaner cars and Saturday service became <b>insurance on a third of
+    a million dollars</b>.</p>
+<div class="foot"><span><span class="src">Source: Customers for Life, Sewell &amp; Brown (1990)<!-- registry: sewell-cadillac-332k --></span></span><span>The Abraham Group &middot; Slide 7 of 19</span></div>
+  </section>
+
+  <section class="slide slide--band">
+<div class="band"><span class="band-title">&#8470;14 &middot; Your Life-Time Value</span><span class="band-tag">Your Move</span></div>
+    <p class="kicker">Your move</p>
+    <ul class="bullets bullets--wide" style="font-size:0.9em;">
+      <li><b>Stupid easy to start:</b> Monday, 9:00am &mdash; pull ten first-time clients
+      and follow twelve months of their purchases. Name your number.</li>
+      <li><b>Silly not to sustain:</b> the number re-prices everything &mdash; every ad,
+      every guarantee, every hire gets a budget the day you know it.</li>
+      <li><b>The geometry:</b> &#8470;14 is the fuel gauge for &#8470;25 &mdash; all three
+      ways to grow run on knowing what a client is&nbsp;worth.</li>
+    </ul>
+<div class="foot"><span>Monday 9:00am: ten clients, twelve months, one number</span><span>The Abraham Group &middot; Slide 8 of 19</span></div>
+  </section>
+
+  <section class="slide slide--band">
+<div class="band"><span class="band-title">&#8470;28 &middot; De-Risking Risk Factors</span><span class="band-tag">The Strategy</span></div>
+    <p class="kicker">The want, named</p>
+    <h1 class="headline">Whoever carries the risk owns the&nbsp;sale.</h1>
+    <p class="sub" style="font-size:1em;">Your client hesitates because saying yes costs them something
+    if you're wrong. Move that cost to your side of the table &mdash; and price
+    accordingly.</p>
+    <p class="sub" style="font-size:1em; margin-top:0.5em; font-weight:bold; color:var(--gold-deep);">Write your guess: how much more can you charge when you guarantee
+    the <span class="caps">outcome</span>?</p>
+<div class="foot"><span>&#8470;28 &middot; De-Risking Risk Factors</span><span>The Abraham Group &middot; Slide 9 of 19</span></div>
+  </section>
+
+  <section class="slide slide--band">
+<div class="band"><span class="band-title">&#8470;28 &middot; De-Risking Risk Factors</span><span class="band-tag">Proof &middot; 'Bugs' Burger Bug Killers, Miami</span></div>
+    <h1 class="headline" style="font-size:1.55em;">The exterminator who guaranteed the
+    outcome charged ten times the market&nbsp;price.</h1>
+    <p style="font-size:2.2em; font-weight:bold; color:var(--gold-deep); line-height:1.05;
+    margin:0.15em 0;">10&times;</p>
+    <p class="body-xl" style="font-size:1.05em; max-width:24em;">A Miami family firm sold pest <b>elimination</b>: no pay until they're
+    gone; fail, and 12 months come back plus a year of a competitor.
+    Hotels lined up to pay it.</p>
+<div class="foot"><span><span class="src">Source: Inc. 1984 &middot; Hart, HBR 1988<!-- registry: bugs-burger-guarantee --></span></span><span>The Abraham Group &middot; Slide 10 of 19</span></div>
+  </section>
+
+  <section class="slide slide--band">
+<div class="band"><span class="band-title">&#8470;28 &middot; De-Risking Risk Factors</span><span class="band-tag">Your Move</span></div>
+    <p class="kicker">Your move</p>
+    <ul class="bullets bullets--wide" style="font-size:0.9em;">
+      <li><b>Stupid easy to start:</b> in your next proposal, move one risk from
+      their side of the table to yours &mdash; and say so in one plain sentence.</li>
+      <li><b>Silly not to sustain:</b> the guarantee costs you the rare failure;
+      it earns you every hesitant yes you're losing today.</li>
+      <li><b>The geometry:</b> &#8470;28 multiplies conversion on traffic you already
+      paid for &mdash; it compounds &#8470;25 and funds &#8470;15's premium&nbsp;pricing.</li>
+    </ul>
+<div class="foot"><span>Next proposal: one risk crosses the table, in writing</span><span>The Abraham Group &middot; Slide 11 of 19</span></div>
+  </section>
+
+  <section class="slide slide--band">
+<div class="band"><span class="band-title">&#8470;44 &middot; Barter: Becoming a Barter Baron</span><span class="band-tag">The Strategy</span></div>
+    <p class="kicker">The want, named</p>
+    <h1 class="headline">You can buy almost anything with what your business
+    already wastes.</h1>
+    <p class="sub" style="font-size:1em;">Idle hours, empty seats, unsold space &mdash; perishable capacity
+    priced in trade is money that was evaporating&nbsp;anyway.</p>
+    <p class="sub" style="font-size:1em; margin-top:0.5em; font-weight:bold; color:var(--gold-deep);">Write
+    your guess: what is the largest barter deal ever documented?</p>
+<div class="foot"><span>&#8470;44 &middot; Barter: Becoming a Barter Baron</span><span>The Abraham Group &middot; Slide 12 of 19</span></div>
+  </section>
+
+  <section class="slide slide--band">
+<div class="band"><span class="band-title">&#8470;44 &middot; Barter: Becoming a Barter Baron</span><span class="band-tag">Proof &middot; PepsiCo–USSR</span></div>
+    <h1 class="headline" style="font-size:1.55em;">Pepsi sold $3 billion of soda to a
+    country with no&nbsp;money.</h1>
+    <p style="font-size:2.2em; font-weight:bold; color:var(--gold-deep); line-height:1.05;
+    margin:0.15em 0;">$3B</p>
+    <p class="body-xl" style="font-size:1.05em; max-width:24em;">Rubles couldn't leave the USSR &mdash; so Pepsi took <b>Stolichnaya
+    rights, seventeen submarines, and oil tankers</b> instead of cash.
+    No money ever crossed the border.</p>
+<div class="foot"><span><span class="src">Source: UPI &middot; NYT, April 1990<!-- registry: pepsi-soviet-barter --></span></span><span>The Abraham Group &middot; Slide 13 of 19</span></div>
+  </section>
+
+  <section class="slide slide--band">
+<div class="band"><span class="band-title">&#8470;44 &middot; Barter: Becoming a Barter Baron</span><span class="band-tag">Your Move</span></div>
+    <p class="kicker">Your move</p>
+    <ul class="bullets bullets--wide" style="font-size:0.9em;">
+      <li><b>Stupid easy to start:</b> list your three most perishable capacities
+      &mdash; hours, seats, space &mdash; and what they'd buy at full trade value.</li>
+      <li><b>Silly not to sustain:</b> capacity spoils daily; every unlisted idle
+      hour is inventory you paid for and threw away.</li>
+      <li><b>The geometry:</b> &#8470;44 runs on &#8470;27 &mdash; other people's resources
+      &mdash; and turns &#8470;7's sunk costs into a second&nbsp;currency.</li>
+    </ul>
+<div class="foot"><span>Before Friday: three perishable capacities, priced in trade</span><span>The Abraham Group &middot; Slide 14 of 19</span></div>
+  </section>
+
+  <section class="slide slide--band">
+<div class="band"><span class="band-title">&#8470;5 &middot; Power Parthenon Strategy</span><span class="band-tag">The Strategy</span></div>
+    <p class="kicker">The want, named</p>
+    <h1 class="headline">Most businesses are built on one column.
+    The Parthenon has&nbsp;nine.</h1>
+    <p class="sub" style="font-size:1em;">A single revenue source is a single point of failure. Each new
+    pillar is its own profit center &mdash; and steadies all the&nbsp;others.</p>
+    <p class="sub" style="font-size:1em; margin-top:0.5em; font-weight:bold; color:var(--gold-deep);">Write
+    your guess: how many revenue pillars can one delicatessen&nbsp;hold?</p>
+<div class="foot"><span>&#8470;5 &middot; Power Parthenon Strategy</span><span>The Abraham Group &middot; Slide 15 of 19</span></div>
+  </section>
+
+  <section class="slide slide--band">
+<div class="band"><span class="band-title">&#8470;5 &middot; Power Parthenon Strategy</span><span class="band-tag">Proof &middot; Zingerman's, Ann Arbor</span></div>
+    <h1 class="headline" style="font-size:1.55em;">One deli that refused to franchise built
+    eleven pillars in one town &mdash; and out-earned the chain it never&nbsp;became.</h1>
+    <p style="font-size:2.2em; font-weight:bold; color:var(--gold-deep); line-height:1.05;
+    margin:0.15em 0;">11 pillars &middot; $80M+</p>
+    <p class="body-xl" style="font-size:1.05em; max-width:24em;">Bakehouse, creamery, coffee, roadhouse, mail order, even a training
+    company selling their methods &mdash; every pillar feeds the others,
+    in one&nbsp;zip&nbsp;code.</p>
+<div class="foot"><span><span class="src">Source: zingermanscommunity.com &middot; Forbes/Burlingham 2016<!-- registry: zingermans-parthenon --></span></span><span>The Abraham Group &middot; Slide 16 of 19</span></div>
+  </section>
+
+  <section class="slide slide--band">
+<div class="band"><span class="band-title">&#8470;5 &middot; Power Parthenon Strategy</span><span class="band-tag">Your Move</span></div>
+    <p class="kicker">Your move</p>
+    <ul class="bullets bullets--wide" style="font-size:0.9em;">
+      <li><b>Stupid easy to start:</b> name your second pillar and give it an owner
+      before Friday. Not build it &mdash; name it.</li>
+      <li><b>Silly not to sustain:</b> each pillar you add multiplies through every
+      pillar you have &mdash; that is geometric growth, not addition.</li>
+      <li><b>The geometry:</b> every pillar runs its own &#8470;25 &mdash; and every
+      partner (&#8470;6) is a pillar someone else already&nbsp;built.</li>
+    </ul>
+<div class="foot"><span>Before Friday: the second pillar has a name and an owner</span><span>The Abraham Group &middot; Slide 17 of 19</span></div>
+  </section>
+
+  <section class="slide ">
+
+    <p class="kicker">Your move &mdash; before you stand up</p>
+    <h1 class="display" style="font-size:2.5em; max-width:14em;">Write one if&ndash;then.
+    Then tell the person next to&nbsp;you.</h1>
+    <div class="gold-rule" style="margin:0.55em 0 0.7em;"></div>
+    <p class="body-xl">&ldquo;Monday at 9:00am, when I open my calendar,
+    I will <span style="color:var(--gold-deep); font-weight:bold;">_____________</span>.&rdquo;</p>
+    <p class="sub" style="margin-top:0.6em;">One move, one trigger, one witness.
+    That is the whole assignment.</p>
+<div class="foot"><span>Written, spoken, scheduled &mdash; before the room empties</span><span>The Abraham Group &middot; Slide 18 of 19</span></div>
+  </section>
+
+  <section class="slide slide--ink">
+
+    <p class="kicker">Thank you</p>
+    <h1 class="titan">Five Strategies,<br>Proven</h1>
+    <div class="gold-rule"></div>
+    <p class="sub" style="font-size:1em;">Five of ninety-seven. Every one of them is documented,
+    real, and already working in a business smaller than&nbsp;yours.</p>
+    <div class="foot"><span>Jay Abraham &mdash; The Abraham Group</span>
+    <span>abraham.com</span></div>
+
+  </section>
+
+<div class="nav no-print" aria-hidden="false">
+  <button id="prev" aria-label="Previous slide">&larr;</button>
+  <span id="counter">1 / 1</span>
+  <button id="next" aria-label="Next slide">&rarr;</button>
+  <button id="printall" title="Print / save as PDF (converts dark slides to light paper)">Print</button>
+</div>
+<style>
+.nav { position: fixed; bottom: 18px; right: 22px; display: flex; gap: 10px; align-items: center;
+  font-family: Georgia, serif; color: #cfc6b4; font-size: 15px; z-index: 50; }
+.nav button { font: inherit; background: #38332A; color: #F3E9CE; border: 1px solid #57503F;
+  border-radius: 6px; padding: 7px 14px; cursor: pointer; min-width: 44px; min-height: 40px; }
+.nav button:hover { background: #57503F; }
+.nav button:focus-visible { outline: 2px solid #C8901C; outline-offset: 2px; }
+@media screen { body.deck .slide { display: none; } body.deck .slide.active { display: flex; } }
+@media print { body.deck .slide { display: flex !important; } }
+</style>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = 0, counter = document.getElementById('counter');
+  document.body.classList.add('deck');
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+  }
+  document.getElementById('prev').onclick = function () { show(i - 1); };
+  document.getElementById('next').onclick = function () { show(i + 1); };
+  document.getElementById('printall').onclick = function () { window.print(); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { show(i + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { show(i - 1); e.preventDefault(); }
+  });
+  show(0);
+})();
+</script>
+
+</body>
+</html>
