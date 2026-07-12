@@ -638,6 +638,178 @@ SLIDES = [
     </div>
 """ + foot('<span class="src">Replace both frames with composed photography &mdash; credit each photo here</span>'),
     ),
+    # -------------------------------------------- hard slides (BEE deck) ----
+    dict(
+        id="17-tenx-compounding",
+        group="Diagram Slides",
+        name="10 x 10 x 10 (felt math)",
+        subtitle="Jay's compounding arithmetic — three small numbers multiply into one big one",
+        slide_class="slide--band",
+        strategies=[25],
+        body="""
+    <div class="band"><span class="band-title">Only 3 Ways To Grow Your Business</span>
+    <span class="band-tag">The Arithmetic</span></div>
+    <h1 class="headline" style="font-size:1.75em;">Three small improvements never add.
+    They&nbsp;multiply.</h1>
+    <div style="display:flex; align-items:center; gap:0.5em; margin:0.45em 0;">
+      <div style="background:var(--gold-soft); border:2px solid var(--gold); padding:0.5em 0.7em;
+      text-align:center; flex:1;"><b style="font-size:1.3em;">+10%</b><br>
+      <span style="font-size:0.72em;">more clients</span></div>
+      <span style="font-size:1.6em; color:var(--gold-deep); font-weight:bold;">&times;</span>
+      <div style="background:var(--gold-soft); border:2px solid var(--gold); padding:0.5em 0.7em;
+      text-align:center; flex:1;"><b style="font-size:1.3em;">+10%</b><br>
+      <span style="font-size:0.72em;">bigger transactions</span></div>
+      <span style="font-size:1.6em; color:var(--gold-deep); font-weight:bold;">&times;</span>
+      <div style="background:var(--gold-soft); border:2px solid var(--gold); padding:0.5em 0.7em;
+      text-align:center; flex:1;"><b style="font-size:1.3em;">+10%</b><br>
+      <span style="font-size:0.72em;">more often</span></div>
+      <span style="font-size:1.6em; color:var(--gold-deep); font-weight:bold;">=</span>
+      <div style="background:var(--ink); color:var(--paper); padding:0.5em 0.9em;
+      text-align:center; flex:1.3;"><b style="font-size:1.5em; color:var(--gold);">+33.1%</b><br>
+      <span style="font-size:0.72em;">total growth</span></div>
+    </div>
+    <p class="sub" style="font-weight:bold;">At 25% each, the same three moves nearly double
+    the business: <span style="color:var(--gold-deep);">+95.3%</span>. Not four ways.
+    Not twelve. <span class="caps">Three.</span></p>
+""" + foot('<span class="src">Arithmetic: Jay Abraham, Three Ways to Grow &mdash; 1.1&sup3; = 1.331 &middot; 1.25&sup3; = 1.953</span>'),
+    ),
+    dict(
+        id="18-staircase-reveal",
+        group="Diagram Slides",
+        name="Staircase reveal (ONE BIG IDEA)",
+        subtitle="Jay's signature descending reveal, rebuilt on the grid — one line per click",
+        slide_class="",
+        body="""
+    <p class="kicker">The whole ask</p>
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:0.12em;">
+      <p style="font-size:1.25em;">All it takes is</p>
+      <p style="font-size:2.2em; font-weight:bold; margin-left:1.8em; line-height:1.05;">ONE</p>
+      <p style="font-size:2.6em; font-weight:bold; margin-left:3.6em; line-height:1.05;
+      color:var(--gold-deep);">BIG</p>
+      <p style="font-size:3em; font-weight:bold; margin-left:5.6em; line-height:1.05;">IDEA</p>
+      <p style="font-size:1.125em; margin-left:9em; margin-top:0.5em; font-weight:bold;">Which
+      one will you pick?</p>
+    </div>
+""" + foot("Reveal one line per click &mdash; the room finishes the sentence"),
+    ),
+    dict(
+        id="19-exponential-curve",
+        group="Diagram Slides",
+        name="Incremental vs exponential (felt curve)",
+        subtitle="The book's core picture — same effort, different geometry, CSS-only bars",
+        slide_class="",
+        body="""
+    <p class="kicker">The Incremental Zone vs the exponential path</p>
+    <h1 class="headline" style="font-size:1.6em;">Same effort, seven years apart: addition
+    flattens. Multiplication&nbsp;bends.</h1>
+    <div style="flex:1; display:flex; align-items:flex-end; gap:0.55em; max-width:88%;
+    margin:0.3em auto 0; width:100%; min-height:0;">
+      <div style="flex:1; display:flex; align-items:flex-end; gap:0.3em; height:92%;">
+        <div style="flex:1; background:#D8CFB8; height:22%;"></div>
+        <div style="flex:1; background:#D8CFB8; height:26%;"></div>
+        <div style="flex:1; background:#D8CFB8; height:30%;"></div>
+        <div style="flex:1; background:#D8CFB8; height:34%;"></div>
+        <div style="flex:1; background:#D8CFB8; height:38%;"></div>
+        <div style="flex:1; background:#D8CFB8; height:42%;"></div>
+        <div style="flex:1; background:#D8CFB8; height:46%;"></div>
+      </div>
+      <div style="width:2px; background:var(--rule); height:88%;"></div>
+      <div style="flex:1; display:flex; align-items:flex-end; gap:0.3em; height:92%;">
+        <div style="flex:1; background:var(--gold); height:22%;"></div>
+        <div style="flex:1; background:var(--gold); height:29%;"></div>
+        <div style="flex:1; background:var(--gold); height:39%;"></div>
+        <div style="flex:1; background:var(--gold); height:52%;"></div>
+        <div style="flex:1; background:var(--gold); height:69%;"></div>
+        <div style="flex:1; background:var(--gold); height:88%;"></div>
+        <div style="flex:1; background:var(--ink); height:100%; position:relative;">
+          <span style="position:absolute; top:-1.4em; left:50%; transform:translateX(-50%);
+          font-weight:bold; color:var(--gold-deep); font-size:0.85em; white-space:nowrap;">4.8&times;</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; max-width:88%; margin:0.3em auto 0; width:100%; font-size:0.72em;
+    color:var(--muted);">
+      <span style="flex:1;">+10% a year, added &mdash; the Incremental Zone</span>
+      <span style="flex:1; text-align:right; font-weight:bold; color:var(--gold-deep);">&times;1.3
+      compounding &mdash; the exponential path</span>
+    </div>
+""" + foot('<span class="src">Illustrative: 10%/yr added vs 30%/yr compounded</span>'),
+    ),
+    dict(
+        id="20-interaction-write",
+        group="Engagement Slides",
+        name="Write your number (prediction)",
+        subtitle="The slow-down slide — the room commits a guess in writing before every reveal",
+        slide_class="slide--band",
+        body="""
+    <div class="band"><span class="band-title">Your Life-Time Value</span>
+    <span class="band-tag">Working Session</span></div>
+    <p class="kicker">Before the next slide &mdash; write, don't say</p>
+    <p class="body-xl" style="font-size:1.35em;">What is one loyal client worth to your
+    business &mdash; over <b>ten years?</b></p>
+    <div style="margin-top:0.9em; border-bottom:3px solid var(--gold);
+    max-width:11em;"><span style="font-size:2em; color:var(--gold-deep);
+    font-weight:bold;">$</span><span style="display:inline-block; min-width:8em;">&nbsp;</span></div>
+    <p class="presenter-note">Presenter note &mdash; 30 seconds of silence. No volunteers yet.
+    The gap between their number and the real one is the lesson.</p>
+""" + foot("Keep the number &mdash; you'll use it twice more today"),
+    ),
+    dict(
+        id="21-generous-wrong",
+        group="Engagement Slides",
+        name="The generous wrong (honor, then reveal)",
+        subtitle="Invite the room's likely answer, honor it, then open the gap — never wound the guesser",
+        slide_class="slide--band",
+        body="""
+    <div class="band"><span class="band-title">Only 3 Ways To Grow Your Business</span>
+    <span class="band-tag">Working Session</span></div>
+    <p class="kicker">Most of this room just guessed &ldquo;more clients&rdquo;</p>
+    <p class="body-xl" style="font-size:1.2em; max-width:24em;">Of course you did &mdash;
+    it's the lever every operator reaches for.</p>
+    <p class="body-xl" style="font-size:1.2em; margin-top:0.45em; max-width:24em;"><b>And it
+    is the most expensive of the three.</b> The other two cost less and
+    <span style="color:var(--gold-deep); font-weight:bold;">compound through every client
+    you already&nbsp;have.</span></p>
+    <p class="presenter-note">Presenter note &mdash; honor the guess before the turn. Never
+    &ldquo;that's wrong&rdquo; &mdash; always &ldquo;that's the one everyone reaches for.&rdquo;</p>
+""" + foot("The gap between the obvious lever and the cheap one is today's profit"),
+    ),
+    dict(
+        id="22-quote-plainspoken",
+        group="Proof Slides",
+        name="Quote, plainspoken (fatigue breaker)",
+        subtitle="The alternate quote treatment — paper, thin gold bar, no giant marks; rotate with the ink quote",
+        slide_class="",
+        body="""
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;
+    border-left:0.28em solid var(--gold); padding-left:1.2em; max-width:88%;">
+      <p style="font-size:1.9em; line-height:1.3; font-weight:bold;">&ldquo;When you reach
+      for the moon &amp; stars: you won't end up with a handful of&nbsp;mud.&rdquo;</p>
+      <p style="font-size:1em; color:var(--gold-deep); font-weight:bold;
+      margin-top:0.7em;">&mdash; Jay Abraham</p>
+    </div>
+""" + foot('<span class="src">Source: Unstoppable Business Growth Playbook &mdash; TRBMII Sept 2024</span>'),
+    ),
+    dict(
+        id="23-divider-numeral",
+        group="Core Slides",
+        name="Divider, giant numeral (fatigue breaker)",
+        subtitle="The alternate section divider — paper field, chapter numeral at full Ogilvy scale",
+        slide_class="",
+        body="""
+    <div style="flex:1; display:flex; align-items:center; gap:0.4em;">
+      <p aria-hidden="true" style="font-size:9em; font-weight:bold; line-height:0.9;
+      color:var(--gold); letter-spacing:-0.04em;">2</p>
+      <div style="border-left:2px solid var(--rule); padding-left:0.9em;">
+        <p class="kicker" style="margin-bottom:0.3em;">Chapter Two</p>
+        <h1 class="display" style="font-size:2.2em;">The Incremental Zone</h1>
+        <p class="sub" style="font-size:1em; margin-top:0.4em;">Same product. Same price.
+        Same market. Opposite&nbsp;minds.</p>
+      </div>
+    </div>
+    <div class="foot"><span>The Incremental Zone</span><span>The Abraham Group</span></div>
+""",
+    ),
     # ------------------------------------------------------------ close ----
     dict(
         id="15-next-action",
